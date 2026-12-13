@@ -196,14 +196,17 @@ async function mainFlow() {
   await playing('lantern');
   await key('f');
   await page.waitForFunction(() => !!document.fullscreenElement);
-  await visible('body.hud-idle');
-  await wait(400);
+  await page.waitForFunction(() =>
+    document.body.classList.contains('hud-idle') &&
+    getComputedStyle(document.querySelector('#tv-focus-hint')).opacity === '0',
+  );
   check(
     '全屏游玩时控制栏自动淡出',
     await loc('#tv-focus-hint').evaluate((b) => getComputedStyle(b).opacity === '0'),
   );
   await snap('全屏与自动隐藏 · 同一局');
   await page.mouse.move(1439, 400);
+  await loc('body.hud-idle').waitFor({ state: 'detached' });
   check('移动鼠标唤回工具栏', !(await loc('body.hud-idle').count()));
   await key('f');
   await page.waitForFunction(() => !document.fullscreenElement);
@@ -327,7 +330,7 @@ async function mainFlow() {
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height });
-    await wait(320);
+    await page.waitForFunction((h) => document.querySelector('#play-pixels canvas')?.height === h * devicePixelRatio, height);
     await checkScreen(height * 1.5, height);
     check('高清画布跟随窗口尺寸 ' + width + ' × ' + height, await enhanced.evaluate((c, h) =>
       c.height === h * devicePixelRatio && c.width === h * 1.5 * devicePixelRatio, height));
@@ -689,11 +692,21 @@ async function decorFlow() {
   );
   await snap('黄昏邮差 · 投递挑战');
   await key('r');
-  await key('Space');
-  await wait(450);
-  await key('Space');
-  await wait(450);
-  await key('Space');
+  // Delivery cooldown advances with game frames. Keep playing until three
+  // misses are recorded, even if a slow runner lands a delivery in between.
+  for (let attempt = 0; attempt < 16 && (await attr('game-phase')) === 'playing'; attempt++) {
+    await key('Space');
+    if ((await attr('game-phase')) === 'over') break;
+    await page.evaluate(() => new Promise(resolve => {
+      let frames = 0;
+      function tick() {
+        if (++frames >= 11) resolve();
+        else requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }));
+    await wait(260);
+  }
   await visible('[data-game-phase=over]');
   await click('#tv-action');
   await playing('post');
