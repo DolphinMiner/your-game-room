@@ -20,6 +20,7 @@ export async function openPage(browser, options) {
     });
   }
   page.setDefaultTimeout(software ? 180000 : 18000);
+  if (software) page.setDefaultNavigationTimeout(300000);
   page.on('pageerror', error => console.error(error.message));
   return page;
 }

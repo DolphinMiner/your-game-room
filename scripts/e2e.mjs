@@ -32,6 +32,9 @@ const click = async (s) => {
     const { width } = page.viewportSize();
     await page.mouse.move(width - 10, 92);
     await page.mouse.move(width - 8, 93);
+    // Focus keeps the toolbar visible if a software frame lasts longer
+    // than its auto-hide timer. The click still has to pass hit testing.
+    if (process.env.ROOM_SOFTWARE_GL === '1') await loc(s).focus();
   }
   await loc(s).click();
 };
@@ -650,6 +653,12 @@ async function decorFlow() {
       ',',
     ) === 'night,rain,dim,sage,blue,tv,lines,swap,high',
   );
+  // High quality and its persistence have been verified. Return the CPU
+  // runner to its usual profile before exercising the magazine and player.
+  if (process.env.ROOM_SOFTWARE_GL === '1') {
+    await click('#tab-play');
+    await loc('#pref-quality select').selectOption('low');
+  }
   await click('#tab-decor');
   await click('#poster-reset');
   await visible('#poster-status:has-text("已还原")');
@@ -738,12 +747,16 @@ async function arcadeFlow() {
     } else {
       await page.waitForFunction(() => Number(document.body.dataset.score) >= 100);
       await key('ArrowUp');
-      await wait(260);
-      await snap('贪吃蛇 · 收集果实并转向');
-      await click('#tv-action');
+      // A software screenshot can outlast the remaining trip to the wall.
+      // Pause before capturing, then verify the on-screen control resumes.
+      await wait(200);
+      await key('p');
       await phase('paused');
       check('贪吃蛇收到方向键并可暂停', Number(await attr('score')) >= 100);
       await snap('贪吃蛇 · 拿到果实后暂停');
+      await click('#tv-action');
+      await playing('snake');
+      await snap('贪吃蛇 · 继续游玩');
     }
   }
 }
