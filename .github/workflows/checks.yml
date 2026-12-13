@@ -13,10 +13,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
-    name: Room checks
+  browser:
+    name: Browser / ${{ matrix.suite }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [languages, play, library, room, arcade, mobile]
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     env:
       ROOM_SOFTWARE_GL: '1'
       ROOM_SKIP_LOCAL: '1'
@@ -33,6 +37,19 @@ jobs:
         run: node scripts/export-source.mjs --check-public
       - run: npm ci
       - run: npm test
+        if: matrix.suite == 'languages'
       - run: npx playwright install --with-deps chromium
       - run: npm run test:languages
-      - run: npm run test:e2e
+        if: matrix.suite == 'languages'
+      - run: npm run test:e2e -- ${{ matrix.suite }}
+        if: matrix.suite != 'languages'
+
+  check:
+    name: Room checks
+    needs: browser
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require all browser suites to pass
+        run: test "${{ needs.browser.result }}" = success

@@ -3,6 +3,10 @@ import { preview } from 'vite';
 import assert from 'node:assert/strict';
 import { mkdir, stat, readFile, writeFile } from 'node:fs/promises';
 
+// Each flow starts in its own browser context. CI can run them independently.
+const flows = { play: mainFlow, library: personalFlow, room: decorFlow, arcade: arcadeFlow, mobile: mobileFlow };
+const suite = process.argv[2];
+if (suite && !Object.hasOwn(flows, suite)) throw new Error('Unknown test suite: ' + suite);
 const out = 'work/e2e';
 const rom = 'public/games/apotris/apotris.gba';
 const art = 'public/games/apotris/upstream-cover.jpg';
@@ -823,11 +827,7 @@ async function mobileFlow() {
   await snap('横屏返回房间，保留继续入口');
 }
 try {
-  await mainFlow();
-  await personalFlow();
-  await decorFlow();
-  await arcadeFlow();
-  await mobileFlow();
+  for (const flow of suite ? [flows[suite]] : Object.values(flows)) await flow();
   assert.deepEqual(results.errors, []);
   results.passed = true;
 } catch (e) {
