@@ -119,6 +119,37 @@ test('a hung bundled fetch times out, aborts the request and reports a recoverab
   await player.stop();assert.equal(player.getState().phase,'idle');
 });
 
+test('a slow cartridge body has its own deadline after the server responds',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  let signal,finish;
+  t.mock.method(globalThis,'fetch',async(_path,options)=>{
+    signal=options.signal;
+    return {ok:true,arrayBuffer:()=>new Promise((resolve,reject)=>{
+      finish=resolve;
+      signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')),{once:true});
+    })};
+  });
+  const {player,calls}=setup();
+  const boot=player.select('blindjump');
+  await Promise.resolve();
+  t.mock.timers.tick(30000);
+  assert.equal(signal.aborted,false);
+  finish(new Uint8Array([4,5,6]).buffer);
+  assert.equal(await boot,true);
+  assert.deepEqual(calls.find(call=>call[0]==='load')[1],new Uint8Array([4,5,6]));
+  t.mock.timers.tick(90000);
+  assert.equal(signal.aborted,false, 'a completed download clears its timer');
+
+  const next=player.select('apotris');
+  const rejection=assert.rejects(next,/内置 Apotris 加载超时/);
+  await Promise.resolve();
+  t.mock.timers.tick(90000);
+  await rejection;
+  assert.equal(signal.aborted,true);
+  assert.equal(player.getState().phase,'error');
+  assert.equal(calls.filter(call=>call[0]==='load').length,1);
+});
+
 test('stopping cancels an in-flight bundled fetch without reporting a boot error',async t=>{
   let signal;
   t.mock.method(globalThis,'fetch',(_path,options)=>new Promise((_resolve,reject)=>{

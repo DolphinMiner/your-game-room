@@ -34,10 +34,15 @@ export function createGamePlayer(canvas, callbacks = {}, loadRuntime = () => imp
   async function readBundledRom({name,url}) {
     const controller = new AbortController();fetchController = controller;
     let timedOut = false;
-    const timeout = setTimeout(() => { timedOut = true;controller.abort(); }, 15000);
+    const expire = () => { timedOut = true; controller.abort(); };
+    let timeout = setTimeout(expire, 15000);
     try {
       const response = await fetch(url, { signal:controller.signal });
       if (!response.ok) throw Object.assign(new Error(t('game-player.http', name, response.status)), { status: response.status });
+      // A responsive server can still take more than 15 seconds to transfer
+      // a 16 MiB cartridge. Bound the body separately from the header wait.
+      clearTimeout(timeout);
+      timeout = setTimeout(expire, 90000);
       return new Uint8Array(await response.arrayBuffer());
     } catch (cause) {
       if (timedOut) throw new Error(t('game-player.timeout', name), { cause });
