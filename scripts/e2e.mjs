@@ -1,15 +1,13 @@
-import { chromium } from 'playwright';
+import { launchBrowser, openPage } from './browser-test.mjs';
 import { preview } from 'vite';
 import assert from 'node:assert/strict';
 import { mkdir, stat, readFile, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
 
 const out = 'work/e2e';
 const rom = 'public/games/apotris/apotris.gba';
 const art = 'public/games/apotris/upstream-cover.jpg';
-const channel = process.env.PW_CHANNEL || (existsSync(chromium.executablePath()) ? undefined : 'chrome');
 await mkdir(out, { recursive: true });
-const browser = await chromium.launch({ channel, headless: true });
+const browser = await launchBrowser();
 // The main suite uses only bundled fixtures, even in a checkout with private ROMs.
 process.env.ROOM_SKIP_LOCAL = '1';
 const server = await preview({ preview: { host: '127.0.0.1', port: 5192 } });
@@ -67,7 +65,7 @@ async function snap(title) {
 async function fresh(name, touch = false, reduce = false) {
   if (page) await page.context().close();
   group = name;
-  page = await browser.newPage({
+  page = await openPage(browser, {
     viewport: touch ? { width: 390, height: 844 } : { width: 1440, height: 900 },
     hasTouch: touch,
     isMobile: touch,
@@ -75,7 +73,6 @@ async function fresh(name, touch = false, reduce = false) {
     timezoneId: 'Asia/Shanghai',
     reducedMotion: reduce ? 'reduce' : 'no-preference',
   });
-  page.setDefaultTimeout(15000);
   page.on('pageerror', (error) => results.errors.push(error.stack));
   page.on('console', (msg) => {
     const line = msg.text().slice(0, 280);
@@ -255,7 +252,7 @@ async function mainFlow() {
   await checkScreen(1350, 900);
   const enhanced = await loc('#play-pixels canvas').elementHandle();
   check('GBA 默认按有效显示区的物理像素重绘轮廓', await enhanced.evaluate((c) =>
-    c.width === 1350 && c.height === 900 && c.closest('#play-stage').dataset.filter === 'clear'));
+    c.width === 1350 * devicePixelRatio && c.height === 900 * devicePixelRatio && c.closest('#play-stage').dataset.filter === 'clear'));
   await snap('跳过动画，启动 Apotris');
   await key('-');
   check(
@@ -326,7 +323,7 @@ async function mainFlow() {
     await wait(320);
     await checkScreen(height * 1.5, height);
     check('高清画布跟随窗口尺寸 ' + width + ' × ' + height, await enhanced.evaluate((c, h) =>
-      c.height === h && c.width === h * 1.5, height));
+      c.height === h * devicePixelRatio && c.width === h * 1.5 * devicePixelRatio, height));
     const safe = await page.evaluate(() => {
       const image = document.querySelector('#play-pixels').getBoundingClientRect();
       return ['tv-focus-hint', 'menu-toggle'].every((id) => {

@@ -11,7 +11,7 @@ const required = [
   'CODE_OF_CONDUCT.md', 'CONTRIBUTING.md', 'SECURITY.md', 'package.json', 'package-lock.json',
   'vite.config.js', 'index.html', '.gitignore', '.gitattributes',
   'game-collection/README.md', 'game-collection/README.zh-CN.md', 'game-collection/gba/.gitkeep',
-  'scripts/e2e.mjs', 'scripts/languages.mjs', 'scripts/export-source.mjs',
+  'scripts/browser-test.mjs', 'scripts/e2e.mjs', 'scripts/languages.mjs', 'scripts/export-source.mjs',
 ];
 const directories = [
   '.github/', 'src/', 'tests/', 'docs/', 'public/emulator/', 'public/fonts/',

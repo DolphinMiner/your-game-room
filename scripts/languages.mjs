@@ -1,23 +1,20 @@
-import { chromium } from 'playwright';
+import { launchBrowser, openPage } from './browser-test.mjs';
 import { preview } from 'vite';
-import { existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
 process.env.ROOM_SKIP_LOCAL = '1';
 const out = 'work/languages';
 await mkdir(out, { recursive: true });
-const channel = process.env.PW_CHANNEL || (existsSync(chromium.executablePath()) ? undefined : 'chrome');
-const browser = await chromium.launch({ channel });
+const browser = await launchBrowser();
 const server = await preview({ preview: { host: '127.0.0.1', port: 5196 } });
 const errors = [];
 try {
-  const page = await browser.newPage({
+  const page = await openPage(browser, {
     viewport: { width: 1440, height: 900 },
     locale: 'zh-CN',
     reducedMotion: 'reduce',
   });
-  page.setDefaultTimeout(18000);
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
   const click = selector => page.locator(selector).click();

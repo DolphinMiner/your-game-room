@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
+      ROOM_SOFTWARE_GL: '1'
       ROOM_SKIP_LOCAL: '1'
       ROOM_SKIP_ARTWORK: '1'
     steps:
