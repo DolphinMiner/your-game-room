@@ -355,10 +355,15 @@ async function mainFlow() {
     Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => [window.pad] });
   });
   const padButton = async (index) => {
-    await page.evaluate((i) => (window.pad.buttons[i].pressed = true), index);
-    await wait(155);
-    await page.evaluate((i) => (window.pad.buttons[i].pressed = false), index);
-    await wait(350);
+    // The room samples the gamepad once per animation frame. Wait until it
+    // can observe both edges even if the runner takes over 150 ms per frame.
+    for (const pressed of [true, false]) {
+      await page.evaluate(([i, value]) => {
+        window.pad.buttons[i].pressed = value;
+        return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }, [index, pressed]);
+      await wait(pressed ? 155 : 350);
+    }
   };
   await wait(150);
   await padButton(14);
@@ -720,10 +725,14 @@ async function arcadeFlow() {
     await click('#accept');
     await playing(id);
     if (id === 'invaders') {
+      // Firing advances on animation frames. A fixed key hold can end
+      // before the first hit on software-rendered browsers.
       await page.keyboard.down('Space');
-      await wait(960);
-      await page.keyboard.up('Space');
-      await page.waitForFunction(() => Number(document.body.dataset.score) > 0);
+      try {
+        await page.waitForFunction(() => Number(document.body.dataset.score) > 0);
+      } finally {
+        await page.keyboard.up('Space');
+      }
       check('星际信号连续发射得分', Number(await attr('score')) > 0);
       await snap('星际信号 · 连续发射');
     } else {

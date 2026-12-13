@@ -19,7 +19,7 @@ export async function openPage(browser, options) {
       if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ settings: { quality: 'low' } }));
     });
   }
-  page.setDefaultTimeout(software ? 90000 : 18000);
+  page.setDefaultTimeout(software ? 180000 : 18000);
   page.on('pageerror', error => console.error(error.message));
   return page;
 }
