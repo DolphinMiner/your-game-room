@@ -1,0 +1,21 @@
+/src/** text eol=lf
+/tests/** text eol=lf
+/scripts/** text eol=lf
+*.gba binary
+*.wasm binary
+*.woff2 binary
+*.jpg binary
+*.png binary
+*.gz binary
+# Optional private collections are never part of source archives.
+/game-collection/gba/*.gba export-ignore
+/local-cartridges export-ignore
+/public/covers export-ignore
+/scripts/covers.mjs export-ignore
+/work export-ignore
+*.sav export-ignore
+*.srm export-ignore
+*.ss[0-9]* export-ignore
+
+/public/emulator/** linguist-vendored
+/public/games/** linguist-vendored

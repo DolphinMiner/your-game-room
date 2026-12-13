@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security report
+    url: https://github.com/DolphinMiner/your-game-room/security/advisories/new
+    about: Share security concerns privately with the maintainer.
+  - name: Setup, controls and cartridge import
+    url: https://github.com/DolphinMiner/your-game-room#start-playing
+    about: Read the quick start guide in English or 简体中文.

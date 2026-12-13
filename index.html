@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#181711"><meta name="description" content="Your Game Room is a playable 3D room. Pick up a cartridge, plug it in and play." data-i18n-content="html.description"><link rel="icon" href="data:,"><title>Your Game Room</title></head>
+<body>
+  <main id="app">
+    <div id="scene" aria-label="Interactive 3D game room" data-i18n-aria-label="html.scene"></div>
+    <div id="play-stage" hidden><div id="play-pixels" role="img" aria-label="Game screen" data-i18n-aria-label="html.screen"></div>
+      <div id="play-label"><span>HOSHI　 /　 PLAY SYSTEM</span><strong id="play-name"></strong></div>
+      <p id="paused-label" hidden data-i18n="html.paused">Paused</p>
+    </div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="room-name"><span>YOUR GAME ROOM</span><strong data-i18n="html.subtitle">After School</strong></div>
+    <span id="room-status" class="sr-only" data-i18n="html.room">Your Game Room</span>
+    <button id="entry-hint" data-i18n="html.pick">Pick a game <span data-i18n="html.shelfTip">Look for red tags on the shelf</span></button>
+    <button id="catalog-toggle" aria-keyshortcuts="/" aria-haspopup="dialog" data-i18n="html.library">Library <kbd>/</kbd></button>
+    <button id="seat-exit" hidden data-i18n="html.back">Back to room</button>
+    <button id="shelf-open" hidden data-i18n="html.shelf">My shelf</button>
+    <nav id="shelf-bar" aria-label="My shelf" data-i18n-aria-label="html.shelf" hidden>
+      <button id="shelf-exit" data-i18n="html.back">Back to room</button>
+      <button id="shelf-prev" aria-label="Previous shelf page" data-i18n-aria-label="html.prevShelf">←</button><span id="shelf-status" aria-live="polite"></span><button id="shelf-next" aria-label="Next shelf page" data-i18n-aria-label="html.nextShelf">→</button>
+      <button id="shelf-add" data-i18n="html.import">＋ Import</button>
+    </nav>
+    <button id="last-played" hidden></button>
+    <button id="skip" hidden data-i18n="html.skip">Skip animation</button>
+    <div id="tv-focus-hint" hidden>
+      <button id="exit-tv-view" aria-keyshortcuts="Escape" data-i18n="html.tvReturn">Room</button>
+      <button id="tv-action" aria-keyshortcuts="P"></button><button id="tv-swap" data-i18n="html.swap">Swap</button>
+      <button id="tv-mode" aria-keyshortcuts="V" data-i18n="html.large">Big screen</button>
+      <button id="tv-full" aria-keyshortcuts="F" data-i18n="html.full">Fullscreen</button>
+    </div>
+    <p id="tip" role="status" hidden></p>
+    <input type="file" id="battery-file" accept=".sav" hidden>
+    <button id="menu-toggle" aria-controls="room-menu" aria-expanded="false" data-i18n="html.options">Options</button>
+    <aside id="room-menu" class="paper" hidden aria-labelledby="menu-title">
+      <label id="language-choice" for="language" data-i18n="html.language">Language
+        <select id="language">
+          <option value="en" lang="en">English</option>
+          <option value="zh-CN" lang="zh-CN">简体中文</option>
+        </select>
+      </label>
+      <div class="mixer">
+        <header><h2 id="menu-title" data-i18n="html.volume">Volume</h2><button id="sound-toggle" aria-pressed="false" data-i18n="html.silent">Sound off</button></header>
+        <label data-i18n="html.game">Game<input type="range" min="0" max="100" id="gameVolume"><output for="gameVolume"></output></label>
+        <label data-i18n="html.ambient">Room<input type="range" min="0" max="100" id="roomVolume"><output for="roomVolume"></output></label>
+        <p id="mixer-note" data-i18n="html.volumeHint">− / + Game volume　 M Mute</p>
+      </div>
+      <label for="display-filter" id="filter-choice" hidden data-i18n="html.filter">Display
+        <select id="display-filter"></select>
+      </label>
+      <div class="menu-settings">
+        <button id="console-open" hidden data-i18n="html.saves">Console &amp; saves</button>
+        <button id="window-seat" data-i18n="html.window">Sit by the window</button>
+        <button id="decorate" data-i18n="html.settings">Room setup</button>
+        <button id="journal-open" data-i18n="html.diary">Play diary</button>
+        <button id="issue-open" data-i18n="html.guide">Read the magazine</button>
+        <button id="help-toggle" aria-controls="help" aria-expanded="false" data-i18n="html.help">Controls <kbd>?</kbd></button>
+        <button id="reset-view" data-i18n="html.home">Reset view</button>
+      </div>
+    </aside>
+    <div id="loading"><span class="loading-disc"></span><p data-i18n="html.loading">Opening the room…</p></div>
+    <div id="tooltip" hidden></div>
+    <p id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p id="controls-hint" class="sr-only" data-i18n="html.navigation">Drag to look · WASD to walk · Scroll to zoom</p>
+    <aside id="object-card" class="paper" hidden aria-labelledby="object-title">
+      <input id="rom-file" type="file" accept=".gba" hidden>
+      <button id="object-close" aria-label="Close object details" data-i18n-aria-label="html.closeDetails" data-i18n="html.close">Close</button>
+      <h2 id="object-title"></h2>
+      <p id="object-meta"></p>
+      <p id="object-availability"></p>
+      <p id="object-description" hidden></p>
+      <p id="object-detail" hidden></p>
+      <p id="object-credits" hidden></p>
+      <div class="object-controls">
+        <div id="object-actions"></div>
+        <div class="small-actions">
+        <button id="favorite" aria-pressed="false" data-i18n="html.favorite">Favorite</button>
+        <button id="edit-box" data-i18n="html.writeNote">Add note</button>
+        <button id="flip-box" data-i18n="html.flip">Flip</button>
+        <button id="object-more" aria-expanded="false" aria-controls="object-description object-detail object-credits" data-i18n="html.details">Details</button></div>
+      </div>
+      <p id="object-hint"></p>
+      <div id="collection-navigation" class="collection-nav" aria-label="Browse adjacent cases" data-i18n-aria-label="html.browse">
+        <button id="collection-prev" data-i18n="html.prev">Previous</button>
+        <button id="collection-next" data-i18n="html.next">Next</button>
+      </div>
+    </aside>
+    <aside id="help" class="paper" hidden aria-labelledby="help-title">
+      <button id="help-close" aria-label="Close controls" data-i18n-aria-label="html.closeHelp" data-i18n="html.close">Close</button>
+      <h2 id="help-title" data-i18n="html.controls">Room controls</h2>
+      <dl>
+        <div><dt data-i18n="html.displayTitle">Playing on the big screen</dt><dd data-i18n="html.displayHelp">Games start on the big screen. V switches to the TV, F toggles fullscreen and P pauses or resumes. Press H to enable HD upscaling for GBA games. Press Esc to leave fullscreen and again to return to the room. Move the pointer or press Tab to show controls.</dd></div>
+        <div><dt data-i18n="html.padTitle">Gamepad</dt><dd data-i18n="html.padHelp">Press any button in a game to connect a standard controller. Move with the left stick or D-pad. A confirms, B goes back, X pauses and Y switches views. Swap A and B in Room setup.</dd></div>
+        <div><dt data-i18n="html.walkTitle">Explore</dt><dd data-i18n="html.walkHelp">Drag to look, walk with WASD and scroll to zoom. Click the TV to face it. You can still zoom. Press Esc to step away.</dd></div>
+        <div><dt data-i18n="html.casesTitle">Browse the shelves</dt><dd data-i18n="html.casesHelp">Pick up a case, drag to rotate and press F to flip it. Open Details or double-click the cover. Use the arrow keys to browse and Esc to put it back. Apotris, BlindJump and five originals are ready to play. Other GBA cases take your own .gba files. DS cases are for browsing.</dd></div>
+        <div><dt data-i18n="html.playTitle">Start a game</dt><dd data-i18n="html.playHelp">Choose Insert to follow the cartridge to the TV. Esc pauses and returns to the room. Click the TV or controller to resume. Press / to find another game.</dd></div>
+        <div><dt data-i18n="html.apotris">Apotris</dt><dd data-i18n="html.apotrisHelp">Look for a red tag on the middle shelf. Insert the cartridge and press Z. Move left and right, rotate with Z / X, hard drop with ↑ and hold with Q / E. Enter pauses. Settings and scores are saved in this browser.</dd></div>
+        <div><dt data-i18n="html.blindjump">BlindJump</dt><dd data-i18n="html.blindjumpHelp">Find it next to Apotris. Arrows move, X fires, Z interacts or rolls, Shift opens the bag, Q opens the map and E selects items. Press Enter and choose Save and Quit to keep the start of this level. After continuing, save again before leaving.</dd></div>
+        <div><dt data-i18n="html.importTitle">Your cartridges</dt><dd data-i18n="html.importHelp">Pick or drop a .gba file in the Library, preview the case and add it to My shelf. Both covers are editable. You can also load a file into an existing GBA case if the game code matches. Files stay in this browser. Use arrows or WASD, Z for A, X for B, Enter for Start, Shift for Select and Q / E for L / R. Pause and open Options → Console &amp; saves to import, export or restore a .sav file.</dd></div>
+        <div><dt data-i18n="html.pauseTitle">Take a break</dt><dd data-i18n="html.pauseHelp">Press Esc at the TV to pause and return to the room. Click the console to check its status or eject the cartridge.</dd></div>
+      </dl>
+      <nav class="object-shortcuts" aria-labelledby="object-shortcuts-title">
+        <h3 id="object-shortcuts-title" data-i18n="html.shortcuts">Select an object with the keyboard</h3>
+        <button data-object="screen" data-i18n="html.tv">TV</button>
+        <button data-object="console" data-i18n="html.console">Console</button>
+        <button data-object="controller" data-i18n="html.controller">Controller</button>
+      </nav>
+      <p><span data-i18n="html.restart">Press R to restart an original game.</span><br><span data-i18n="html.scores">High scores stay in this browser.</span></p>
+    </aside>
+    <dialog id="library" aria-labelledby="library-title" class="paper">
+      <header><div><small>HOSHI　/　GAME LIBRARY</small><h2 id="library-title" data-i18n="html.library">Library</h2></div><button data-close data-i18n="html.close">Close</button></header>
+      <input id="collection-search" type="search" placeholder="Search games, genres or notes…" data-i18n-placeholder="html.searchHint" aria-label="Search games" data-i18n-aria-label="html.search" autocomplete="off" spellcheck="false">
+      <div id="filters" role="group" aria-label="Filter cartridges" data-i18n-aria-label="html.filterGames">
+        <button data-filter="all" data-i18n="html.all">All</button><button data-filter="play" data-i18n="html.play">Ready</button><button data-filter="mine" data-i18n="html.mine">Mine</button><button data-filter="star" data-i18n="html.stars">Favorites</button><button data-filter="recent" data-i18n="html.recent">Recent</button>
+      </div>
+      <p id="collection-count" role="status"></p>
+      <div id="collection-shortcuts" role="group" aria-label="Game collection" data-i18n-aria-label="html.collection"></div>
+      <footer><button id="add-box" data-i18n="html.add">＋ Import</button><span data-i18n="html.drop">Choose or drop a .gba file · Stored locally</span></footer>
+      <input type="file" accept=".gba" id="local-file" hidden>
+      <div id="import-notice" role="status"></div>
+    </dialog>
+    <dialog id="editor" aria-labelledby="editor-title" class="paper">
+      <header><div><small id="edition">HOSHI　/　MY COLLECTION</small><h2 id="editor-title" data-i18n="html.notes">Case notes</h2></div><button data-close data-i18n="html.cancel">Cancel</button></header>
+      <form id="notes-form">
+        <div id="case-layout">
+          <div id="preview-pane" hidden>
+            <div id="print-stage"><div id="case-model">
+              <canvas id="preview-spine" width="104" height="528" aria-hidden="true"></canvas>
+              <canvas id="preview-face" width="512" height="528" aria-label="Case cover preview" data-i18n-aria-label="html.coverPreview"></canvas>
+            </div></div>
+            <div id="sides" role="group" aria-label="Preview" data-i18n-aria-label="html.preview">
+              <button type="button" data-side="front" data-i18n="html.front">Front</button>
+              <button type="button" data-side="back" data-i18n="html.rear">Back</button>
+              <button type="button" data-side="label" data-i18n="html.cart">Cartridge</button>
+            </div>
+          </div>
+          <div id="case-fields">
+            <div id="personal-fields" hidden>
+              <label id="name-label" data-i18n="html.name">Case name<input id="custom-title" maxlength="32" required></label>
+              <div id="swatches" role="group" aria-label="Spine and label colors" data-i18n-aria-label="html.colors"><span data-i18n="html.color">Color</span></div>
+              <div class="art-field">
+                <button type="button" id="choose-cover" data-i18n="html.cover">Choose front</button>
+                <span id="front-state"></span><button type="button" id="reset-cover" data-i18n="html.reset">Reset</button>
+                <input id="custom-cover" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+              </div>
+              <div class="art-field">
+                <button type="button" id="choose-back" data-i18n="html.backCover">Choose back</button>
+                <span id="back-state"></span><button type="button" id="reset-back" data-i18n="html.reset">Reset</button>
+                <input id="custom-back" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+              </div>
+              <p class="art-help" data-i18n="html.imageHint">Optional JPG, PNG or WebP · Up to 12 MB each</p>
+            </div>
+            <label data-i18n="html.myNotes">My notes<textarea rows="3" id="note" maxlength="140" placeholder="What do you remember about this game?" data-i18n-placeholder="html.notesHint"></textarea></label>
+          </div>
+        </div>
+        <p id="edit-error" role="alert"></p>
+        <footer><span id="edition-source"></span><button type="submit" class="ink" id="save-case" data-i18n="html.save">Save</button></footer>
+      </form>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="confirm-title" class="paper">
+      <header><h2 id="confirm-title"></h2></header>
+      <p id="confirm-detail"></p><footer><button data-close data-i18n="html.cancel">Cancel</button><button id="accept" class="ink" data-i18n="html.confirm">Confirm</button></footer>
+    </dialog>
+    <dialog id="settings" aria-labelledby="settings-title" class="paper">
+      <header><div><small>HOSHI　/　ROOM SETUP</small><h2 id="settings-title" data-i18n="html.settings">Room setup</h2></div><button data-close data-i18n="html.done">Done</button></header>
+      <div id="setup-tabs" role="tablist" aria-labelledby="settings-title">
+        <button role="tab" id="tab-mood" aria-controls="setup-mood" data-i18n="desk.mood">Mood</button>
+        <button role="tab" id="tab-decor" aria-controls="setup-decor" data-i18n="desk.decor">Decor</button>
+        <button role="tab" id="tab-play" aria-controls="setup-play" data-i18n="desk.playSettings">Play</button>
+      </div>
+      <div id="preferences">
+        <div id="setup-mood" role="tabpanel" aria-labelledby="tab-mood">
+          <div id="pref-time" role="group"></div>
+          <div id="pref-weather" role="group"></div>
+          <label id="pref-lamp"></label>
+        </div>
+        <div id="setup-decor" role="tabpanel" aria-labelledby="tab-decor" hidden>
+          <div id="pref-shell" role="group"></div>
+          <div id="pref-rug" role="group"></div>
+          <div class="poster-controls">
+            <button id="poster-upload" data-i18n="html.poster">Change wall poster</button>
+            <button id="poster-reset" data-i18n="html.reset" hidden>Reset</button>
+            <input type="file" id="poster-file" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+          <p role="status" id="poster-status"></p>
+        </div>
+        <div id="setup-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+          <label id="pref-display"></label><label id="pref-filter"></label>
+          <label id="pref-pad"></label><label id="pref-quality"></label>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="logbook" aria-labelledby="log-title" class="paper">
+      <header><div><small data-i18n="html.logKicker">PLAY DIARY　/　LOCAL</small><h2 id="log-title" data-i18n="html.diary">Play diary</h2></div><button data-close data-i18n="html.close">Close</button></header>
+      <div id="log-rows"></div>
+    </dialog>
+    <dialog id="issue" aria-labelledby="issue-title" class="paper">
+      <header><div><small data-i18n="html.issueKicker">SUMMER SPECIAL　/　VOL. 07</small><h2 id="issue-title" data-i18n="html.issue">Pocket Player</h2></div><button data-close data-i18n="html.shut">Close</button></header>
+      <article id="article"></article>
+      <footer><button id="prev-page" data-i18n="html.prevPage">Previous</button><button id="issue-pick" class="ink" data-i18n="html.take">Pick up</button><button id="next-page" data-i18n="html.nextPage">Next</button></footer>
+    </dialog>
+    <div id="touch-controls" hidden aria-label="Touch controls" data-i18n-aria-label="html.touch"><div><button data-key="ArrowLeft" aria-label="Left" data-i18n-aria-label="html.left">←</button><span><button data-key="ArrowUp" aria-label="Up" data-i18n-aria-label="html.up">↑</button><button data-key="ArrowDown" aria-label="Down" data-i18n-aria-label="html.down">↓</button></span><button data-key="ArrowRight" aria-label="Right" data-i18n-aria-label="html.right">→</button></div><div id="gba-touch" hidden><button data-key="q" aria-label="Left shoulder" data-i18n-aria-label="html.shoulderL">L</button><button data-key="e" aria-label="Right shoulder" data-i18n-aria-label="html.shoulderR">R</button><button data-key="x" aria-label="GBA B, back" data-i18n-aria-label="html.cancelKey">B</button><button data-key="Enter" aria-label="GBA Start, menu" data-i18n-aria-label="html.menuKey">Start</button><button data-key="Shift" aria-label="GBA Select" data-i18n-aria-label="html.selectKey">Select</button></div><button data-key=" " class="fire" aria-label="A, confirm, launch or fire" data-i18n-aria-label="html.aKey">A</button></div>
+    <div id="fatal" hidden role="alert"><h2 data-i18n="html.fatal">Couldn’t open the room</h2><p data-i18n="html.webgl">Enable hardware acceleration in a WebGL browser and reload.</p><button onclick="location.reload()" data-i18n="html.retry">Reload</button></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body></html>

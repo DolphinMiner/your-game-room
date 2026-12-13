@@ -1,0 +1,264 @@
+{
+  "game": "Apotris",
+  "id": "apotris",
+  "version": "4.1.0",
+  "platform": "Game Boy Advance",
+  "author": "akouzoukos and contributors",
+  "license": "AGPL-3.0",
+  "releaseDate": "2025-04-18",
+  "officialWebsite": "https://akouzoukos.com/apotris",
+  "officialDownloads": "https://akouzoukos.com/apotris/downloads",
+  "repository": "https://gitea.com/akouzoukos/apotris",
+  "tag": "v4.1.0",
+  "tagObject": "f8afc4ca42e5cc33aec62d3cfed78f9fb5c2aaf0",
+  "commit": "892b7317a200df30430a89556552d0d27218a3ba",
+  "romOriginalMember": "Apotris.gba",
+  "romUnmodified": true,
+  "coverOriginalPath": "dist/Apotris-switch.jpg",
+  "coverUnmodified": true,
+  "upstreamDownloads": [
+    {
+      "url": "https://apotrisstorage.blob.core.windows.net/binaries/Apotris-v4.1.0GBA.zip",
+      "bytes": 14509788,
+      "sha256": "888cab15f471270ac04efa4980d782fc9b41c516e5bcaa8c7bc90b534382aeb6",
+      "downloadFilename": "Apotris-v4.1.0GBA.zip"
+    },
+    {
+      "url": "https://gitea.com/akouzoukos/apotris/archive/892b7317a200df30430a89556552d0d27218a3ba.tar.gz",
+      "bytes": 17871536,
+      "sha256": "a8f64daaff640b8375a928180d8fcb4cb395478f48aa30762316e6aa06d68772",
+      "downloadFilename": "apotris-v4.1.0-upstream-source.tar.gz"
+    }
+  ],
+  "sourcePackaging": {
+    "upstreamTag": "v4.1.0",
+    "upstreamCommit": "892b7317a200df30430a89556552d0d27218a3ba",
+    "target": "GBA",
+    "dependencies": [
+      {
+        "name": "agbabi",
+        "repository": "https://github.com/felixjones/agbabi",
+        "upstreamRef": "v2.1.5",
+        "commit": "c57c8b33b1d09242d13a0e9162a369f8bedd001b",
+        "commitDate": "2023-09-28T21:51:36Z",
+        "url": "https://api.github.com/repos/felixjones/agbabi/tarball/c57c8b33b1d09242d13a0e9162a369f8bedd001b",
+        "bytes": 24676,
+        "sha256": "cd68e77ea790bb6da8bc1f975d7bb5f5fc2650e219166e11cf8f08be6787920a",
+        "downloadFilename": "agbabi-c57c8b33b1d09242d13a0e9162a369f8bedd001b.tar.gz",
+        "includedDirectory": "apotris-4.1.0/subprojects/agbabi/"
+      },
+      {
+        "name": "gba-link-connection",
+        "repository": "https://github.com/afska/gba-link-connection",
+        "upstreamRef": "v8.0.0",
+        "commit": "15346774468a6debd5cbc3dce16ed85aa055cc01",
+        "commitDate": "2025-02-20T01:05:25Z",
+        "url": "https://api.github.com/repos/afska/gba-link-connection/tarball/15346774468a6debd5cbc3dce16ed85aa055cc01",
+        "bytes": 6848556,
+        "sha256": "025dfd51438eaccd66945044d3fa5b003c44d0c151b58ba8075cab10010d1c49",
+        "downloadFilename": "gba-link-connection-15346774468a6debd5cbc3dce16ed85aa055cc01.tar.gz",
+        "includedDirectory": "apotris-4.1.0/subprojects/gba-link-connection/"
+      },
+      {
+        "name": "gba-tools",
+        "repository": "https://gitea.com/Apotris/gba-tools",
+        "commit": "e4023f6c7b529cb068208934695966b1696bfa98",
+        "url": "https://gitea.com/Apotris/gba-tools/archive/e4023f6c7b529cb068208934695966b1696bfa98.tar.gz",
+        "bytes": 32161,
+        "sha256": "1d185337a453e3e1dbdcfc3b3659edd21b5bb8c3ef8293c0bcd381d0c1f694d4",
+        "downloadFilename": "gba-tools-e4023f6c7b529cb068208934695966b1696bfa98.tar.gz",
+        "includedDirectory": "apotris-4.1.0/subprojects/gba-tools/"
+      },
+      {
+        "name": "gbfs",
+        "url": "https://pineight.com/gba/gbfs.zip",
+        "bytes": 77994,
+        "sha256": "8d02a29e033bf3247209baf66d00820654a2ce8c485b64001a5f4570bd8aadea",
+        "downloadFilename": "gbfs.zip",
+        "includedDirectory": "apotris-4.1.0/subprojects/gbfs/"
+      },
+      {
+        "name": "general-tools",
+        "repository": "https://gitea.com/Apotris/general-tools",
+        "commit": "9e23bc7d0d71262247aa82457ef223d55fcee310",
+        "url": "https://gitea.com/Apotris/general-tools/archive/9e23bc7d0d71262247aa82457ef223d55fcee310.tar.gz",
+        "bytes": 23007,
+        "sha256": "8d99d3d1363b6d6d8d442bedfac1fda7071f12e93e14169b2b818fbe632fca43",
+        "downloadFilename": "general-tools-9e23bc7d0d71262247aa82457ef223d55fcee310.tar.gz",
+        "includedDirectory": "apotris-4.1.0/subprojects/general-tools/"
+      },
+      {
+        "name": "libsavgba",
+        "repository": "https://github.com/aronson/libsavgba",
+        "upstreamRef": "aaf34c84338cb4aedf08f5078748bb1e00d592a5",
+        "commit": "aaf34c84338cb4aedf08f5078748bb1e00d592a5",
+        "commitDate": "2024-03-02T05:54:52Z",
+        "url": "https://api.github.com/repos/aronson/libsavgba/tarball/aaf34c84338cb4aedf08f5078748bb1e00d592a5",
+        "bytes": 171807,
+        "sha256": "535e4f8ce2e58df6c636a74e186f2d13e3442582dc66aba4a24f49c474ffef25",
+        "downloadFilename": "libsavgba-aaf34c84338cb4aedf08f5078748bb1e00d592a5.tar.gz",
+        "includedDirectory": "apotris-4.1.0/subprojects/libsavgba/"
+      },
+      {
+        "name": "libseven",
+        "repository": "https://github.com/sdk-seven/libseven",
+        "upstreamRef": "v0.22.3",
+        "commit": "5b8b69498ff34edad4b5bf342180e3abee1a6cce",
+        "commitDate": "2024-03-26T13:32:11Z",
+        "url": "https://api.github.com/repos/sdk-seven/libseven/tarball/5b8b69498ff34edad4b5bf342180e3abee1a6cce",
+        "bytes": 41427,
+        "sha256": "209e263d6da6edd6ea0e18a3c6f5c362a7b72ec5381b2b33dc1e81eb3137fe59",
+        "downloadFilename": "libseven-5b8b69498ff34edad4b5bf342180e3abee1a6cce.tar.gz",
+        "includedDirectory": "apotris-4.1.0/subprojects/libseven/"
+      },
+      {
+        "name": "libtonc",
+        "repository": "https://github.com/gbadev-org/libtonc",
+        "upstreamRef": "651134ffc685861e201190405bb6bae433feafd5",
+        "commit": "651134ffc685861e201190405bb6bae433feafd5",
+        "commitDate": "2024-02-27T17:43:38Z",
+        "url": "https://api.github.com/repos/gbadev-org/libtonc/tarball/651134ffc685861e201190405bb6bae433feafd5",
+        "bytes": 140524,
+        "sha256": "1c773e8507d5dcc9d59aeaee970ef4dc88d6838a0d962f739b8c09b7700f0ab8",
+        "downloadFilename": "libtonc-651134ffc685861e201190405bb6bae433feafd5.tar.gz",
+        "includedDirectory": "apotris-4.1.0/subprojects/libtonc/"
+      },
+      {
+        "name": "libutil",
+        "repository": "https://github.com/aronson/libutil",
+        "upstreamRef": "e8ac095",
+        "commit": "e8ac095e147fceaa803906f202bc6a2f98584ba4",
+        "commitDate": "2025-04-15T17:13:02Z",
+        "url": "https://api.github.com/repos/aronson/libutil/tarball/e8ac095e147fceaa803906f202bc6a2f98584ba4",
+        "bytes": 14995,
+        "sha256": "c189526a915eaaa5542aec640240329ee0a3751892dea9800b84e8cfbce6a2b4",
+        "downloadFilename": "libutil-e8ac095e147fceaa803906f202bc6a2f98584ba4.tar.gz",
+        "includedDirectory": "apotris-4.1.0/subprojects/libutil/"
+      },
+      {
+        "name": "maxmod",
+        "repository": "https://github.com/aronson/maxmod",
+        "upstreamRef": "master",
+        "commit": "cbb3c3b82a676bd12003916634d66674c6405df4",
+        "commitDate": "2025-04-14T00:54:04Z",
+        "url": "https://api.github.com/repos/aronson/maxmod/tarball/cbb3c3b82a676bd12003916634d66674c6405df4",
+        "bytes": 395879,
+        "sha256": "ecfe52e3edcc82afb5d9b40079094de6cfde688df9f16fe70f65768554621aab",
+        "downloadFilename": "maxmod-cbb3c3b82a676bd12003916634d66674c6405df4.tar.gz",
+        "includedDirectory": "apotris-4.1.0/subprojects/maxmod/"
+      },
+      {
+        "name": "mmutil",
+        "repository": "https://github.com/devkitPro/mmutil",
+        "upstreamRef": "v1.10.1",
+        "commit": "8b0792e45852b58fda4def4d263e246d3a73662d",
+        "commitDate": "2023-02-04T17:56:16Z",
+        "url": "https://api.github.com/repos/devkitPro/mmutil/tarball/8b0792e45852b58fda4def4d263e246d3a73662d",
+        "bytes": 114885,
+        "sha256": "82a74444f909cdde10d98097bf55b132f873b2f6382221919a61bedf91b03f94",
+        "downloadFilename": "mmutil-8b0792e45852b58fda4def4d263e246d3a73662d.tar.gz",
+        "includedDirectory": "apotris-4.1.0/subprojects/mmutil/"
+      },
+      {
+        "name": "posprintf",
+        "repository": "https://github.com/sdk-seven/posprintf",
+        "upstreamRef": "main",
+        "commit": "28f354f07b0a1a242135da0787a5f0bd1cfb05df",
+        "commitDate": "2024-03-27T08:42:00Z",
+        "url": "https://api.github.com/repos/sdk-seven/posprintf/tarball/28f354f07b0a1a242135da0787a5f0bd1cfb05df",
+        "bytes": 8132,
+        "sha256": "e8c25df05f60dc6fead77904d0be55b5351b4200bc644c0105a9f6000c0286c0",
+        "downloadFilename": "posprintf-28f354f07b0a1a242135da0787a5f0bd1cfb05df.tar.gz",
+        "includedDirectory": "apotris-4.1.0/subprojects/posprintf/"
+      },
+      {
+        "name": "sdk-seven",
+        "repository": "https://github.com/sdk-seven/runtime",
+        "upstreamRef": "v0.11.1",
+        "commit": "9252d5bdf5f17c78b4336cd369b92262d13d67ac",
+        "commitDate": "2024-01-25T16:42:38Z",
+        "url": "https://api.github.com/repos/sdk-seven/runtime/tarball/9252d5bdf5f17c78b4336cd369b92262d13d67ac",
+        "bytes": 9911,
+        "sha256": "18ad29c66b9ba48351238160bd8dc34bd3a04a49ab7717380a6c515de51123c0",
+        "downloadFilename": "sdk-seven-9252d5bdf5f17c78b4336cd369b92262d13d67ac.tar.gz",
+        "includedDirectory": "apotris-4.1.0/subprojects/sdk-seven/"
+      }
+    ],
+    "packagingChanges": [
+      "Expanded GBA build submodules and Meson dependencies into subprojects/.",
+      "Applied only patch_directory overlays already shipped by the upstream v4.1.0 Meson wraps.",
+      "No game code, audio, art or ROM changes."
+    ],
+    "notes": [
+      "maxmod upstream wrap names moving branch master: bundled last ancestor at release timestamp, cbb3c3b82a676bd12003916634d66674c6405df4; upstream release does not record its exact build checkout.",
+      "posprintf upstream wrap names main: the current tip 28f354f07b0a1a242135da0787a5f0bd1cfb05df predates the release (2024-03-27).",
+      "Native desktop/3DS-only submodules are not expanded; this is the GBA corresponding-source package.",
+      "System/compiler toolchain prerequisites are described in BUILD.md. A byte-identical rebuild has not been established."
+    ]
+  },
+  "files": [
+    {
+      "path": "apotris.gba",
+      "bytes": 4194304,
+      "sha256": "e5e7b124407d97cb1268b3bde4239bd2f018e133b1cb7990a635fc01937e78f6"
+    },
+    {
+      "path": "apotris-4.1.0-gba-source.tar.gz",
+      "bytes": 25683867,
+      "sha256": "ed87e464db8303f49b3e599061cf24b516d3886fb96a719c388300b99c71ef43"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 34543,
+      "sha256": "1ceb2bf6d62130a3a44d1a02c21c82a39615ee27ba5c51ec2acacbe09fb52774"
+    },
+    {
+      "path": "CREDITS.md",
+      "bytes": 2089,
+      "sha256": "15705c55b91da037ce96c0ba04455c7bd5a9d29d779dd1f8f459218b91b531c8"
+    },
+    {
+      "path": "BUILD.md",
+      "bytes": 2767,
+      "sha256": "772b7da8f731ae6486048e30d678642caa68530b18ce368d6629ab79799b5113"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 2519,
+      "sha256": "7db08a74a1ed0cb67c12936867516b72249c9404ef2a0edfacd58faaa23f0358"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 8469,
+      "sha256": "1d12a7ebd6e2f85f71554a9b1502e25d9e2f650b7320e21a9472dc31662840bc"
+    },
+    {
+      "path": "UPSTREAM-BUILD.md",
+      "bytes": 11869,
+      "sha256": "305d9a146df012ea094918c99ef9091603af72f02c9291d69123cc8812f2b4e0"
+    },
+    {
+      "path": "UPSTREAM-README.txt",
+      "bytes": 883,
+      "sha256": "a630bcb2822c2eb579cf37dc80da8aa131ef6a812c6a683e9e95f54c9dd3d5eb"
+    },
+    {
+      "path": "upstream-cover.jpg",
+      "bytes": 55072,
+      "sha256": "ce78259ead26cad285c8972869c59885c89ae231226111a28c8166733b2ddad3"
+    }
+  ],
+  "checks": {
+    "officialBinaryZipCrc": "passed",
+    "gbaHeaderChecksum": "passed",
+    "gbaFixedByte": "0x96",
+    "gbaTitle": "APOTRIS",
+    "gbaGameCode": "2ATE",
+    "gbaVersionString": "4.1.0",
+    "sourceMatchingAudioAssets": 50,
+    "sourceAudioMismatches": 0,
+    "sourceArchiveReadable": true,
+    "all13DependencyBuildFilesPresent": true,
+    "byteIdenticalRebuild": "not performed"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@thenick775/mgba-wasm",
+  "version": "2.5.1",
+  "license": "MPL-2.0",
+  "repository": {
+    "url": "git+https://github.com/thenick775/mgba.git",
+    "type": "git"
+  },
+  "gitHead": "e974b288bd7e5cfc7c7b96f8b4d32b673ddfb68c",
+  "dist": {
+    "shasum": "b7fd462cdd0c568d555340805b3e4ec59f68b899",
+    "tarball": "https://registry.npmjs.org/@thenick775/mgba-wasm/-/mgba-wasm-2.5.1.tgz",
+    "fileCount": 6,
+    "integrity": "sha512-FXgorZQXF2kiMtI4yxFj2Vw6d00T98uOcZ7dteA5kf4rk19IUhNtoNHdasXOnblFNF0i1w9Ci8akzPQUCDUeaw==",
+    "signatures": [
+      {
+        "sig": "MEYCIQCveYl5SIXHmDs0avAeF6Qw12+g/hFFxBztTzoSuGqNdQIhAKlLG4sop9erckgPLtm2TlEFQXsAeOqDPCwLRuG0tsi5",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "unpackedSize": 2559153
+  }
+}

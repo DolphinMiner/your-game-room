@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a problem in the room, library or player.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and 简体中文 are welcome. Remove names, private filenames and notes from screenshots.
+        For vulnerabilities, [send a private report](https://github.com/DolphinMiner/your-game-room/security/advisories/new).
+        Please keep ROMs, BIOS files, covers and saves off GitHub.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS and game room version
+      placeholder: Chrome version, macOS version, branch or commit
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a fresh launch. If possible, use a built-in game and mention the display mode and controls.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+      description: Include any relevant console error after removing personal details.
+    validations:
+      required: true

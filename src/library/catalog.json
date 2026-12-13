@@ -1,0 +1,670 @@
+[
+  {
+    "id": "lantern",
+    "platform": "ORIGINAL",
+    "year": "1993",
+    "color": "#32625f",
+    "playableId": "lantern",
+    "englishTitle": "LANTERN LANE"
+  },
+  {
+    "id": "post",
+    "platform": "ORIGINAL",
+    "year": "1995",
+    "color": "#bd593c",
+    "playableId": "post",
+    "englishTitle": "SUNSET POST"
+  },
+  {
+    "id": "breaker",
+    "platform": "ORIGINAL",
+    "year": "1988",
+    "color": "#fa8554",
+    "cover": null,
+    "playableId": "breaker",
+    "englishTitle": "NEON BREAKER"
+  },
+  {
+    "id": "invaders",
+    "platform": "ORIGINAL",
+    "year": "1986",
+    "color": "#78bce5",
+    "cover": null,
+    "playableId": "invaders",
+    "englishTitle": "STAR SIGNAL"
+  },
+  {
+    "id": "snake",
+    "platform": "ORIGINAL",
+    "year": "1991",
+    "color": "#becb70",
+    "cover": null,
+    "playableId": "snake",
+    "englishTitle": "SNAKE CLUB"
+  },
+  {
+    "id": "pokemon-ruby",
+    "platform": "GBA",
+    "year": "2002",
+    "color": "#b83f3a",
+    "cover": "/covers/pokemon-ruby.png",
+    "playableId": null,
+    "gameCode": "AXV",
+    "englishTitle": "Pokémon Ruby Version"
+  },
+  {
+    "id": "pokemon-sapphire",
+    "platform": "GBA",
+    "year": "2002",
+    "color": "#3864a5",
+    "cover": "/covers/pokemon-sapphire.png",
+    "playableId": null,
+    "gameCode": "AXP",
+    "englishTitle": "Pokémon Sapphire Version"
+  },
+  {
+    "id": "pokemon-emerald",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#398364",
+    "cover": "/covers/pokemon-emerald.png",
+    "playableId": null,
+    "gameCode": "BPE",
+    "englishTitle": "Pokémon Emerald Version"
+  },
+  {
+    "id": "pokemon-firered",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#d6633b",
+    "cover": "/covers/pokemon-firered.png",
+    "playableId": null,
+    "gameCode": "BPR",
+    "englishTitle": "Pokémon FireRed Version"
+  },
+  {
+    "id": "pokemon-leafgreen",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#6e9843",
+    "cover": "/covers/pokemon-leafgreen.png",
+    "playableId": null,
+    "gameCode": "BPG",
+    "englishTitle": "Pokémon LeafGreen Version"
+  },
+  {
+    "id": "fire-emblem-binding",
+    "platform": "GBA",
+    "year": "2002",
+    "color": "#853b3f",
+    "cover": "/covers/fire-emblem-binding.png",
+    "playableId": null,
+    "gameCode": "AFE",
+    "englishTitle": "Fire Emblem: The Binding Blade"
+  },
+  {
+    "id": "fire-emblem-blazing",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#4e718c",
+    "cover": "/covers/fire-emblem-blazing.png",
+    "playableId": null,
+    "gameCode": "AE7",
+    "englishTitle": "Fire Emblem: The Blazing Blade"
+  },
+  {
+    "id": "fire-emblem-sacred",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#657b91",
+    "cover": "/covers/fire-emblem-sacred.png",
+    "playableId": null,
+    "gameCode": "BE8",
+    "englishTitle": "Fire Emblem: The Sacred Stones"
+  },
+  {
+    "id": "harvest-mineral",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#799345",
+    "cover": "/covers/harvest-mineral.png",
+    "playableId": null,
+    "gameCode": "A4N",
+    "englishTitle": "Harvest Moon: Friends of Mineral Town"
+  },
+  {
+    "id": "harvest-more",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#ca8794",
+    "cover": "/covers/harvest-more.png",
+    "playableId": null,
+    "gameCode": "BFG",
+    "englishTitle": "Harvest Moon: More Friends of Mineral Town"
+  },
+  {
+    "id": "gundam-battle",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#4b739c",
+    "cover": "/covers/gundam-battle.png",
+    "playableId": null,
+    "gameCode": "BGN",
+    "englishTitle": "Mobile Suit Gundam SEED: Battle Assault"
+  },
+  {
+    "id": "gundam-tomo",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#657b9b",
+    "cover": "/covers/gundam-tomo.png",
+    "playableId": null,
+    "gameCode": "BGN",
+    "englishTitle": "Mobile Suit Gundam SEED: Tomo to Kimi to Koko de."
+  },
+  {
+    "id": "gundam-g-generation",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#627184",
+    "cover": "/covers/gundam-g-generation.png",
+    "playableId": null,
+    "gameCode": "BGA",
+    "englishTitle": "SD Gundam G Generation Advance"
+  },
+  {
+    "id": "super-robot-og",
+    "platform": "GBA",
+    "year": "2002",
+    "color": "#8c4a42",
+    "cover": "/covers/super-robot-og.png",
+    "playableId": null,
+    "gameCode": "AOG",
+    "englishTitle": "Super Robot Taisen: Original Generation"
+  },
+  {
+    "id": "super-robot-og2",
+    "platform": "GBA",
+    "year": "2005",
+    "color": "#556b95",
+    "cover": "/covers/super-robot-og2.png",
+    "playableId": null,
+    "gameCode": "B2R",
+    "englishTitle": "Super Robot Taisen: Original Generation 2"
+  },
+  {
+    "id": "mario-advance",
+    "platform": "GBA",
+    "year": "2001",
+    "color": "#bb4b39",
+    "cover": "/covers/mario-advance.png",
+    "playableId": null,
+    "gameCode": "AMA",
+    "englishTitle": "Super Mario Advance"
+  },
+  {
+    "id": "mario-world",
+    "platform": "GBA",
+    "year": "2001",
+    "color": "#bf8a3b",
+    "cover": "/covers/mario-world.png",
+    "playableId": null,
+    "gameCode": "AA2",
+    "englishTitle": "Super Mario World: Super Mario Advance 2"
+  },
+  {
+    "id": "yoshi-island",
+    "platform": "GBA",
+    "year": "2002",
+    "color": "#77a057",
+    "cover": "/covers/yoshi-island.png",
+    "playableId": null,
+    "gameCode": "A3A",
+    "englishTitle": "Yoshi's Island: Super Mario Advance 3"
+  },
+  {
+    "id": "mario-advance4",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#be913b",
+    "cover": "/covers/mario-advance4.png",
+    "playableId": null,
+    "gameCode": "AX4",
+    "englishTitle": "Super Mario Advance 4: Super Mario Bros. 3"
+  },
+  {
+    "id": "mario-luigi",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#bf6645",
+    "cover": "/covers/mario-luigi.png",
+    "playableId": null,
+    "gameCode": "A88",
+    "englishTitle": "Mario & Luigi: Superstar Saga"
+  },
+  {
+    "id": "mario-kart",
+    "platform": "GBA",
+    "year": "2001",
+    "color": "#6f9755",
+    "cover": "/covers/mario-kart.png",
+    "playableId": null,
+    "gameCode": "AMK",
+    "englishTitle": "Mario Kart: Super Circuit"
+  },
+  {
+    "id": "mario-donkey",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#a37943",
+    "cover": "/covers/mario-donkey.png",
+    "playableId": null,
+    "gameCode": "BM5",
+    "englishTitle": "Mario vs. Donkey Kong"
+  },
+  {
+    "id": "wario-land4",
+    "platform": "GBA",
+    "year": "2001",
+    "color": "#bd9f3f",
+    "cover": "/covers/wario-land4.png",
+    "playableId": null,
+    "gameCode": "AWA",
+    "englishTitle": "Wario Land 4"
+  },
+  {
+    "id": "warioware-inc",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#b59b48",
+    "cover": "/covers/warioware-inc.png",
+    "playableId": null,
+    "gameCode": "AZW",
+    "englishTitle": "WarioWare, Inc.: Mega Microgame$!"
+  },
+  {
+    "id": "warioware-twisted",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#a09145",
+    "cover": "/covers/warioware-twisted.png",
+    "playableId": null,
+    "gameCode": "RZW",
+    "englishTitle": "WarioWare: Twisted!"
+  },
+  {
+    "id": "zelda-past",
+    "platform": "GBA",
+    "year": "2002",
+    "color": "#a19457",
+    "cover": "/covers/zelda-past.png",
+    "playableId": null,
+    "gameCode": "AZL",
+    "englishTitle": "The Legend of Zelda: A Link to the Past & Four Swords"
+  },
+  {
+    "id": "zelda-minish",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#82974e",
+    "cover": "/covers/zelda-minish.png",
+    "playableId": null,
+    "gameCode": "BZM",
+    "englishTitle": "The Legend of Zelda: The Minish Cap"
+  },
+  {
+    "id": "metroid-fusion",
+    "platform": "GBA",
+    "year": "2002",
+    "color": "#576b94",
+    "cover": "/covers/metroid-fusion.png",
+    "playableId": null,
+    "gameCode": "AMT",
+    "englishTitle": "Metroid Fusion"
+  },
+  {
+    "id": "metroid-zero",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#ba743d",
+    "cover": "/covers/metroid-zero.png",
+    "playableId": null,
+    "gameCode": "BMX",
+    "englishTitle": "Metroid: Zero Mission"
+  },
+  {
+    "id": "castlevania-circle",
+    "platform": "GBA",
+    "year": "2001",
+    "color": "#735b83",
+    "cover": "/covers/castlevania-circle.png",
+    "playableId": null,
+    "gameCode": "AAM",
+    "englishTitle": "Castlevania: Circle of the Moon"
+  },
+  {
+    "id": "castlevania-harmony",
+    "platform": "GBA",
+    "year": "2002",
+    "color": "#947456",
+    "cover": "/covers/castlevania-harmony.png",
+    "playableId": null,
+    "gameCode": "ACH",
+    "englishTitle": "Castlevania: Harmony of Dissonance"
+  },
+  {
+    "id": "castlevania-aria",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#746d8e",
+    "cover": "/covers/castlevania-aria.png",
+    "playableId": null,
+    "gameCode": "A2C",
+    "englishTitle": "Castlevania: Aria of Sorrow"
+  },
+  {
+    "id": "golden-sun",
+    "platform": "GBA",
+    "year": "2001",
+    "color": "#b19143",
+    "cover": "/covers/golden-sun.png",
+    "playableId": null,
+    "gameCode": "AGS",
+    "englishTitle": "Golden Sun"
+  },
+  {
+    "id": "golden-sun-lost",
+    "platform": "GBA",
+    "year": "2002",
+    "color": "#b97843",
+    "cover": "/covers/golden-sun-lost.png",
+    "playableId": null,
+    "gameCode": "AGF",
+    "englishTitle": "Golden Sun: The Lost Age"
+  },
+  {
+    "id": "advance-wars",
+    "platform": "GBA",
+    "year": "2001",
+    "color": "#648359",
+    "cover": "/covers/advance-wars.png",
+    "playableId": null,
+    "gameCode": "AWR",
+    "englishTitle": "Advance Wars"
+  },
+  {
+    "id": "advance-wars2",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#746b4f",
+    "cover": "/covers/advance-wars2.png",
+    "playableId": null,
+    "gameCode": "AW2",
+    "englishTitle": "Advance Wars 2: Black Hole Rising"
+  },
+  {
+    "id": "final-fantasy-tactics",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#99845c",
+    "cover": "/covers/final-fantasy-tactics.png",
+    "playableId": null,
+    "gameCode": "AFX",
+    "englishTitle": "Final Fantasy Tactics Advance"
+  },
+  {
+    "id": "final-fantasy-dawn",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#a5a09a",
+    "cover": "/covers/final-fantasy-dawn.png",
+    "playableId": null,
+    "gameCode": "BFF",
+    "englishTitle": "Final Fantasy I & II: Dawn of Souls"
+  },
+  {
+    "id": "final-fantasy4",
+    "platform": "GBA",
+    "year": "2005",
+    "color": "#8a829a",
+    "cover": "/covers/final-fantasy4.png",
+    "playableId": null,
+    "gameCode": "BZ4",
+    "englishTitle": "Final Fantasy IV Advance"
+  },
+  {
+    "id": "final-fantasy5",
+    "platform": "GBA",
+    "year": "2006",
+    "color": "#7689a3",
+    "cover": "/covers/final-fantasy5.png",
+    "playableId": null,
+    "gameCode": "BZ5",
+    "englishTitle": "Final Fantasy V Advance"
+  },
+  {
+    "id": "final-fantasy6",
+    "platform": "GBA",
+    "year": "2006",
+    "color": "#978c7f",
+    "cover": "/covers/final-fantasy6.png",
+    "playableId": null,
+    "gameCode": "BZ6",
+    "englishTitle": "Final Fantasy VI Advance"
+  },
+  {
+    "id": "kirby-nightmare",
+    "platform": "GBA",
+    "year": "2002",
+    "color": "#c0879b",
+    "cover": "/covers/kirby-nightmare.png",
+    "playableId": null,
+    "gameCode": "A7K",
+    "englishTitle": "Kirby: Nightmare in Dream Land"
+  },
+  {
+    "id": "kirby-mirror",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#ab8ea3",
+    "cover": "/covers/kirby-mirror.png",
+    "playableId": null,
+    "gameCode": "B8K",
+    "englishTitle": "Kirby & the Amazing Mirror"
+  },
+  {
+    "id": "sonic-advance",
+    "platform": "GBA",
+    "year": "2001",
+    "color": "#477eb2",
+    "cover": "/covers/sonic-advance.png",
+    "playableId": null,
+    "gameCode": "ASO",
+    "englishTitle": "Sonic Advance"
+  },
+  {
+    "id": "sonic-advance2",
+    "platform": "GBA",
+    "year": "2002",
+    "color": "#5a8daf",
+    "cover": "/covers/sonic-advance2.png",
+    "playableId": null,
+    "gameCode": "A2N",
+    "englishTitle": "Sonic Advance 2"
+  },
+  {
+    "id": "sonic-advance3",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#5a79a5",
+    "cover": "/covers/sonic-advance3.png",
+    "playableId": null,
+    "gameCode": "B3S",
+    "englishTitle": "Sonic Advance 3"
+  },
+  {
+    "id": "mega-man-zero",
+    "platform": "GBA",
+    "year": "2002",
+    "color": "#a95646",
+    "cover": "/covers/mega-man-zero.png",
+    "playableId": null,
+    "gameCode": "AZC",
+    "englishTitle": "Mega Man Zero"
+  },
+  {
+    "id": "mega-man-zero2",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#aa6451",
+    "cover": "/covers/mega-man-zero2.png",
+    "playableId": null,
+    "gameCode": "A62",
+    "englishTitle": "Mega Man Zero 2"
+  },
+  {
+    "id": "mega-man-zero3",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#956c62",
+    "cover": "/covers/mega-man-zero3.png",
+    "playableId": null,
+    "gameCode": "BZ3",
+    "englishTitle": "Mega Man Zero 3"
+  },
+  {
+    "id": "mega-man-zero4",
+    "platform": "GBA",
+    "year": "2005",
+    "color": "#9b6455",
+    "cover": "/covers/mega-man-zero4.png",
+    "playableId": null,
+    "gameCode": "B4Z",
+    "englishTitle": "Mega Man Zero 4"
+  },
+  {
+    "id": "drill-dozer",
+    "platform": "GBA",
+    "year": "2005",
+    "color": "#bb625e",
+    "cover": "/covers/drill-dozer.png",
+    "playableId": null,
+    "gameCode": "V49",
+    "englishTitle": "Drill Dozer"
+  },
+  {
+    "id": "astro-boy",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#728d86",
+    "cover": "/covers/astro-boy.png",
+    "playableId": null,
+    "gameCode": "BTA",
+    "englishTitle": "Astro Boy: Omega Factor"
+  },
+  {
+    "id": "gunstar-super",
+    "platform": "GBA",
+    "year": "2005",
+    "color": "#b6654f",
+    "cover": "/covers/gunstar-super.png",
+    "playableId": null,
+    "gameCode": "BHG",
+    "englishTitle": "Gunstar Super Heroes"
+  },
+  {
+    "id": "boktai",
+    "platform": "GBA",
+    "year": "2003",
+    "color": "#b39b5a",
+    "cover": "/covers/boktai.png",
+    "playableId": null,
+    "gameCode": "U3I",
+    "englishTitle": "Boktai: The Sun Is in Your Hand"
+  },
+  {
+    "id": "riviera",
+    "platform": "GBA",
+    "year": "2004",
+    "color": "#8e839e",
+    "cover": "/covers/riviera.png",
+    "playableId": null,
+    "gameCode": "BRE",
+    "englishTitle": "Riviera: The Promised Land"
+  },
+  {
+    "id": "pokemon-diamond",
+    "platform": "NDS",
+    "year": "2006",
+    "color": "#6c8caf",
+    "cover": "/covers/pokemon-diamond.png",
+    "playableId": null,
+    "englishTitle": "Pokémon Diamond Version"
+  },
+  {
+    "id": "pokemon-pearl",
+    "platform": "NDS",
+    "year": "2006",
+    "color": "#b891b4",
+    "cover": "/covers/pokemon-pearl.png",
+    "playableId": null,
+    "englishTitle": "Pokémon Pearl Version"
+  },
+  {
+    "id": "pokemon-platinum",
+    "platform": "NDS",
+    "year": "2008",
+    "color": "#8c9296",
+    "cover": "/covers/pokemon-platinum.png",
+    "playableId": null,
+    "englishTitle": "Pokémon Platinum Version"
+  },
+  {
+    "id": "pokemon-heartgold",
+    "platform": "NDS",
+    "year": "2009",
+    "color": "#b9a059",
+    "cover": "/covers/pokemon-heartgold.png",
+    "playableId": null,
+    "englishTitle": "Pokémon HeartGold Version"
+  },
+  {
+    "id": "pokemon-soulsilver",
+    "platform": "NDS",
+    "year": "2009",
+    "color": "#9ba5ae",
+    "cover": "/covers/pokemon-soulsilver.png",
+    "playableId": null,
+    "englishTitle": "Pokémon SoulSilver Version"
+  },
+  {
+    "id": "apotris",
+    "platform": "GBA",
+    "year": "2025",
+    "color": "#566a77",
+    "cover": "/games/apotris/upstream-cover.jpg",
+    "playableId": "apotris",
+    "credits": {
+      "author": "akouzoukos",
+      "url": "https://akouzoukos.com/apotris",
+      "source": "/games/apotris/apotris-4.1.0-gba-source.tar.gz",
+      "license": "/games/apotris/LICENSE.txt"
+    },
+    "englishTitle": "APOTRIS"
+  },
+  {
+    "id": "blindjump",
+    "platform": "GBA",
+    "year": "2021",
+    "color": "#587565",
+    "cover": "/games/blindjump/upstream-cover.png",
+    "playableId": "blindjump",
+    "credits": {
+      "author": "Evan Bowman",
+      "url": "https://github.com/evanbowman/blind-jump-portable",
+      "source": "/games/blindjump/blindjump-2021.11.20.0-source.tar.gz",
+      "license": "/games/blindjump/LICENSE.txt"
+    },
+    "englishTitle": "BLIND JUMP"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "name": "your-game-room",
+  "version": "1.0.0",
+  "description": "A playable 3D game room with a local GBA player and five original games.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "npm run build && node scripts/e2e.mjs",
+    "test:languages": "npm run build && node scripts/languages.mjs",
+    "export:source": "node scripts/export-source.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "vite": "^7.1.7"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "Apache-2.0"
+}

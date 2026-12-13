@@ -1,0 +1,13 @@
+Your Game Room
+Copyright 2026 Your Game Room contributors
+
+The project's original code is licensed under the Apache License, Version 2.0.
+Third-party software, games, media, and fonts retain their own notices.
+See THIRD_PARTY.md and the notices distributed next to the assets.
+
+This project uses Three.js by the three.js authors, mGBA via the
+thenick775 WebAssembly fork, Space Grotesk by the Space Grotesk Project
+Authors, and textures from Poly Haven.
+
+Apotris is by akouzoukos and contributors.
+BlindJump is by Evan Bowman.

@@ -1,0 +1,539 @@
+/* The game has its own display surface. Keep the original pixels out of
+   the room's tone mapper, FXAA, bloom and perspective projection. */
+#play-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  touch-action: none;
+  user-select: none;
+  background: radial-gradient(ellipse at 50% 30%, #222b30, #101419 65%, #0a0c10);
+}
+#play-pixels {
+  position: absolute;
+  isolation: isolate;
+  background: #06090d;
+  box-shadow: 0 0 38px #0007;
+}
+#play-pixels canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  image-rendering: pixelated;
+}
+#play-stage[data-format='original'] canvas,
+#play-stage[data-filter='clear'] canvas,
+#play-stage[data-filter='soft'] canvas {
+  image-rendering: auto;
+}
+#play-stage[data-filter='soft'] canvas {
+  filter: blur(0.45px) saturate(0.94);
+}
+#play-stage[data-filter='lines'] #play-pixels:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(transparent 0 2px, #0003 2px 3px),
+    radial-gradient(ellipse, #0000 47%, #04071b38);
+}
+#play-label {
+  position: absolute;
+  left: 14px;
+  top: 30px;
+  max-width: calc(var(--gutter) - 26px);
+  color: var(--cream);
+  pointer-events: none;
+  display: grid;
+  gap: 6px;
+}
+#play-label span {
+  font:
+    600 10px Room,
+    sans-serif;
+  letter-spacing: 0.13em;
+  color: #c7a979;
+}
+#play-label strong {
+  font: 600 18px var(--serif);
+  overflow-wrap: anywhere;
+}
+#paused-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: #05081395;
+  margin: 0;
+  font: 600 25px var(--serif);
+  letter-spacing: 0.1em;
+}
+#tv-focus-hint {
+  background: #171b1ef5;
+  box-shadow: 0 6px 26px #0003;
+  gap: 2px;
+  border-radius: 9px;
+  padding: 4px;
+  transition: opacity 0.2s;
+}
+#tv-focus-hint button {
+  border-radius: 6px;
+  white-space: nowrap;
+  min-width: 44px;
+  padding: 7px 11px;
+}
+#tv-focus-hint #tv-mode {
+  color: #f4d295;
+}
+#tv-focus-hint #tv-full {
+  color: #f4d295;
+}
+#tv-focus-hint #tv-action {
+  font-weight: 600;
+}
+#tv-focus-hint #tv-action:hover {
+  background: #fff7df;
+}
+#tv-focus-hint button:focus-visible {
+  outline: 2px solid #f4bd59;
+  outline-offset: 1px;
+}
+.big-play #tip {
+  z-index: 6;
+  top: 10px;
+  margin: 0;
+  line-height: 1.45;
+}
+.big-play #menu-toggle {
+  background: #171b1eee;
+  bottom: 16px;
+  right: 16px;
+}
+.big-play #menu-toggle[aria-expanded='true'] {
+  background: var(--paper);
+}
+.side-rail #tv-focus-hint {
+  flex-direction: column;
+  left: auto;
+  bottom: 50%;
+  right: 10px;
+  transform: translateY(50%);
+  width: 72px;
+}
+.side-rail #tv-focus-hint button {
+  padding: 9px 0;
+  font-size: 13px;
+}
+.side-rail #tip {
+  top: 50%;
+  left: 9px;
+  width: 90px;
+  max-width: calc(var(--play-margin) - 17px);
+  transform: translateY(-50%);
+  padding: 10px 6px;
+  text-align: center;
+  text-wrap: balance;
+}
+#play-stage.short ~ #tip {
+  display: none;
+}
+.side-rail #tv-focus-hint button[aria-keyshortcuts]:after {
+  content: attr(aria-keyshortcuts);
+  display: block;
+  font:
+    10px Room,
+    sans-serif;
+  opacity: 0.68;
+  margin-top: 3px;
+}
+.side-rail #tv-focus-hint #exit-tv-view:after {
+  content: 'Esc';
+}
+.narrow-rail #tv-focus-hint,
+.narrow-rail #menu-toggle {
+  right: calc((var(--play-margin) - 44px) / 2);
+  width: 44px;
+  padding: 0;
+  box-shadow: none;
+  border: 0;
+}
+.narrow-rail #tv-focus-hint button {
+  padding: 7px 5px;
+  white-space: normal;
+  font-size: 13px;
+  min-height: 44px;
+  line-height: 1.25;
+}
+.narrow-rail #menu-toggle {
+  height: 44px;
+  font-size: 13px;
+}
+.narrow-rail #tip {
+  left: calc((var(--play-margin) - 34px) / 2);
+  width: 34px;
+  max-width: 34px;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.08em;
+  max-height: 80vh;
+}
+@media (pointer: fine) {
+  .hud-idle.controlling #play-label,
+  .hud-idle.controlling #tv-focus-hint:not(:focus-within),
+  .hud-idle.controlling #tip,
+  .hud-idle.controlling #menu-toggle:not(:focus) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hud-idle.controlling #play-stage {
+    cursor: none;
+  }
+  .big-play:not(.side-rail) #tip {
+    top: auto;
+    bottom: 82px;
+  }
+  .big-play:not(.side-rail) #menu-toggle {
+    bottom: auto;
+    top: 12px;
+  }
+}
+@media (max-width: 550px) {
+  #tv-focus-hint {
+    padding: 2px;
+  }
+  #tv-focus-hint button {
+    padding: 5px 6px;
+    font-size: 13px;
+  }
+}
+@media (pointer: coarse) {
+  .watching:not(.controlling).in-game #menu-toggle {
+    display: block;
+    right: 12px;
+    top: 12px;
+    bottom: auto;
+  }
+  .big-play #touch-controls button {
+    background: linear-gradient(#35393c, #24282b);
+    border: 1px solid #585b5d;
+    box-shadow: 0 3px 0 #080a0c;
+    color: #f3eadd;
+  }
+  .big-play #touch-controls .fire {
+    background: linear-gradient(#cf5641, #a53021);
+    border-color: #d6624d;
+  }
+  #touch-controls button:active,
+  .big-play #touch-controls button:active {
+    background: #7a6445;
+    transform: translateY(2px);
+  }
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  #play-label {
+    left: 20px;
+    right: 20px;
+    max-width: none;
+    top: calc(var(--gap-top) / 2);
+    transform: translateY(-50%);
+  }
+  #play-label strong {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .big-play #tip {
+    top: auto;
+    bottom: 246px;
+  }
+  .big-play #tv-focus-hint {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .big-play #touch-controls {
+    bottom: 86px;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  .in-game #tv-focus-hint {
+    position: absolute;
+    inset: 0;
+    transform: none;
+    width: auto;
+    max-width: none;
+    box-shadow: none;
+    background: none;
+    border: 0;
+    pointer-events: none;
+  }
+  .in-game #tv-focus-hint button {
+    position: absolute;
+    top: 8px;
+    pointer-events: auto;
+    border: 1px solid #fff2;
+    background: #1a1e21e8;
+    font-size: 13px;
+    padding: 0 5px;
+    min-height: 44px;
+  }
+  .in-game #exit-tv-view {
+    left: 9px;
+    width: 78px;
+  }
+  .in-game #tv-focus-hint #tv-swap {
+    left: 92px;
+    width: 53px;
+  }
+  .in-game #tv-focus-hint #tv-full {
+    right: 9px;
+    width: 70px;
+  }
+  .in-game #tv-focus-hint #tv-mode {
+    right: 84px;
+    width: 61px;
+  }
+  .in-game #tv-focus-hint #tv-action {
+    background: var(--paper);
+    right: 9px;
+    top: 59px;
+    width: 136px;
+  }
+  .in-game:not(.controlling) #menu-toggle {
+    left: 9px;
+    right: auto;
+    top: 59px;
+    width: 136px;
+  }
+  .in-game #tip {
+    left: 10px;
+    right: auto;
+    top: 59px;
+    transform: none;
+    max-width: 134px;
+    margin: 0;
+    font-size: 12px;
+  }
+  .in-game:not(.controlling) #tip {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tv-focus-hint {
+    transition: none;
+  }
+}
+
+/* The narrow d-pad keeps its four directions and leaves more space for the game. */
+@media (pointer: coarse) and (orientation: landscape) and (max-width: 780px) {
+  .in-game #tv-focus-hint #exit-tv-view,
+  .in-game #tv-focus-hint #tv-swap {
+    left: 8px;
+    width: 94px;
+  }
+  .in-game #tv-focus-hint #tv-swap {
+    top: 58px;
+  }
+  .in-game #tv-focus-hint #tv-full {
+    right: 8px;
+    width: 45px;
+    font-size: 12px;
+    white-space: normal;
+  }
+  .in-game #tv-focus-hint #tv-mode {
+    right: 57px;
+    width: 45px;
+  }
+  .in-game #tv-focus-hint #tv-action {
+    right: 8px;
+    width: 94px;
+    top: 58px;
+  }
+  .in-game:not(.controlling) #menu-toggle {
+    left: 8px;
+    top: 109px;
+    width: 94px;
+  }
+  .in-game #tip {
+    display: none;
+  }
+  #touch-controls {
+    inset: auto 8px 10px;
+  }
+  #touch-controls > div:first-child {
+    position: relative;
+    width: 94px;
+    justify-content: space-between;
+    height: 136px;
+  }
+  #touch-controls span {
+    position: absolute;
+    left: 25px;
+    gap: 48px;
+    pointer-events: none;
+  }
+  #touch-controls #gba-touch button:not([data-key='x']) {
+    bottom: 144px;
+  }
+  #touch-controls #gba-touch [data-key='Shift'] {
+    left: 50px;
+  }
+  #touch-controls #gba-touch [data-key='Enter'] {
+    right: 50px;
+  }
+  #touch-controls #gba-touch button[data-key='x'] {
+    right: 50px;
+    bottom: 12px;
+  }
+  #touch-controls .fire {
+    margin-bottom: 62px;
+  }
+}
+
+#play-stage[data-filter='clear'] canvas {
+  image-rendering: auto;
+}
+#room-menu {
+  width: min(284px, calc(100vw - 24px));
+  padding-top: 14px;
+}
+#room-menu .mixer {
+  padding: 0 9px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+#room-menu .mixer header,
+#language-choice,
+#filter-choice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#room-menu .mixer h2 {
+  margin: 0;
+}
+#room-menu #sound-toggle {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 4px 12px;
+  font-size: 13px;
+  width: auto;
+  min-height: 34px;
+  border-radius: 4px;
+}
+#room-menu #sound-toggle[aria-pressed='true'] {
+  background: var(--stamp);
+}
+.mixer label {
+  display: grid;
+  grid-template-columns: 44px 1fr 40px;
+  align-items: center;
+  gap: 9px;
+  min-height: 37px;
+  font-size: 14px;
+}
+.mixer input {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  accent-color: #226454;
+  cursor: pointer;
+  height: 32px;
+  touch-action: pan-y;
+}
+.mixer output {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+#mixer-note {
+  margin: 2px 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+#filter-choice {
+  margin: 6px 10px 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+#language-choice {
+  margin: 0 9px 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  font: 600 15px var(--serif);
+}
+#language,
+#display-filter {
+  color: var(--ink);
+  padding: 6px;
+  font: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #fffcf599;
+}
+@media (pointer: coarse) {
+  #mixer-note {
+    display: none;
+  }
+  .mixer input {
+    height: 40px;
+  }
+}
+#language {
+  min-height: 36px;
+  width: 125px;
+  font: 500 14px Room, sans-serif;
+  cursor: pointer;
+}
+#language:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: 2px;
+}
+html[lang="en"] .room-name strong { letter-spacing: .04em; }
+html[lang="en"] #catalog-toggle { right: 126px; }
+html[lang="en"] #library .collection-title { line-height: 1.28; }
+html[lang="en"] #collection-shortcuts button { overflow-wrap: anywhere; }
+@media (max-width: 880px) {
+  html[lang="en"] #catalog-toggle { right: 108px; }
+}
+@media (max-width: 560px) {
+  html[lang="en"] #entry-hint span { display: none; }
+  html[lang="en"] #tv-focus-hint { flex-wrap: wrap; justify-content: center; }
+  html[lang="en"] #tv-focus-hint button { padding: 0 7px; font-size: 12px; }
+  html[lang="en"] #shelf-bar { max-width: calc(100vw - 20px); }
+}
+@media (max-width: 370px) {
+  html[lang="en"] .room-name { display: none; }
+  html[lang="en"] #filters button { padding-inline: 2px; font-size: 11px; }
+}
+
+/* Short side rails keep the game image clear, even on a 3:2 display. */
+html[lang="en"] .side-rail #tv-focus-hint button {
+  white-space: normal;
+  text-wrap: balance;
+  font-size: 12px;
+}
+html[lang="en"] .side-rail #tip {
+  writing-mode: horizontal-tb;
+  width: calc(var(--play-margin) - 16px);
+  max-width: 175px;
+  font-size: 12px;
+}
+html[lang="en"] .narrow-rail #tv-focus-hint button,
+html[lang="en"] .narrow-rail #menu-toggle {
+  padding-inline: 1px;
+  font-size: 10px;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+html[lang="en"] .narrow-rail #tip {
+  top: 12px;
+  left: 50%;
+  width: max-content;
+  max-width: 86vw;
+  transform: translateX(-50%);
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  html[lang="en"] .in-game #tv-focus-hint button {
+    font-size: 12px;
+    white-space: normal;
+    padding-inline: 2px;
+  }
+}

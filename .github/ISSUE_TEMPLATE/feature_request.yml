@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an improvement for players or contributors.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: English and 简体中文 are welcome. Please leave game files, saves and personal data out of examples.
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe where you are in the room or what part of the project you are working on.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would you like it to work?
+      description: A short example is enough. Include any alternatives you tried.
+    validations:
+      required: true

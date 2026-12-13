@@ -1,0 +1,409 @@
+{
+  "lantern": {
+    "title": "Lantern Lane",
+    "genre": "Light puzzle",
+    "description": "The streetlights have gone out. Each switch flips its lamp and its four neighbours. Light all three streets.",
+    "notes": "Try the middle switch on the first street."
+  },
+  "post": {
+    "title": "Sunset Post",
+    "genre": "Timing",
+    "description": "Deliver eight letters before dark. Press Space as the envelope crosses the gold zone. Hit the centre for a better score.",
+    "notes": "Three misses end the route."
+  },
+  "breaker": {
+    "title": "Neon Breaker",
+    "genre": "Brick breaker",
+    "description": "Keep a glowing ball in play and clear the last wall of neon bricks.",
+    "notes": "An original arcade game with a fictional release year."
+  },
+  "invaders": {
+    "title": "Star Signal",
+    "genre": "Space shooter",
+    "description": "Answer a transmission from deep space. Weave through enemy fire and protect the last ship.",
+    "notes": "An original shooter made for this room."
+  },
+  "snake": {
+    "title": "Snake Club",
+    "genre": "Snake",
+    "description": "Guide a growing snake through the garden and collect twenty fruits before you run out of space.",
+    "notes": "Always leave a way back to your tail."
+  },
+  "pokemon-ruby": {
+    "title": "Pokémon Ruby",
+    "genre": "RPG",
+    "description": "Leave Littleroot Town for the forests and volcanoes of Hoenn. Follow the legend of Groudon and learn to fight in pairs.",
+    "notes": "A secret base gives you a room of your own on the road."
+  },
+  "pokemon-sapphire": {
+    "title": "Pokémon Sapphire",
+    "genre": "RPG",
+    "description": "Collect badges along the Hoenn coast and dive below the waves in search of Kyogre.",
+    "notes": "The same region, seen through the legend of the sea."
+  },
+  "pokemon-emerald": {
+    "title": "Pokémon Emerald",
+    "genre": "RPG",
+    "description": "As land and sea collide in Hoenn, Rayquaza takes to the sky. Beyond the League lies the Battle Frontier.",
+    "notes": "Seven facilities put a familiar team to new tests.",
+    "saveHint": "Press Enter, choose SAVE and confirm. Wait for the game to finish saving before swapping cartridges or refreshing."
+  },
+  "pokemon-firered": {
+    "title": "Pokémon FireRed",
+    "genre": "RPG",
+    "description": "Return to Kanto, choose a first partner and face Team Rocket before setting sail for the Sevii Islands.",
+    "notes": "Charizard brings back memories of that first trip through Kanto."
+  },
+  "pokemon-leafgreen": {
+    "title": "Pokémon LeafGreen",
+    "genre": "RPG",
+    "description": "Build a team across Kanto and visit islands beyond the original journey.",
+    "notes": "The green box with Venusaur marks another way to begin."
+  },
+  "fire-emblem-binding": {
+    "title": "Fire Emblem: The Binding Blade",
+    "genre": "Tactics",
+    "description": "Lead Roy across Elibe. Position allies on the grid and keep an eye on the weapon triangle.",
+    "notes": "The first Fire Emblem adventure on GBA."
+  },
+  "fire-emblem-blazing": {
+    "title": "Fire Emblem: The Blazing Blade",
+    "genre": "Tactics",
+    "description": "Guide Lyn, Eliwood and Hector through an unfolding conflict in Elibe. Plan each turn around terrain and allies.",
+    "notes": "Acting as the army’s tactician brings the cast a little closer."
+  },
+  "fire-emblem-sacred": {
+    "title": "Fire Emblem: The Sacred Stones",
+    "genre": "Tactics",
+    "description": "Follow Eirika and Ephraim through a fractured kingdom. Choose routes and train allies on the world map.",
+    "notes": "Branching promotions can take one recruit in two different directions."
+  },
+  "harvest-mineral": {
+    "title": "Harvest Moon: Friends of Mineral Town",
+    "genre": "Farming",
+    "description": "Restore an old farm, care for animals and get to know the people of Mineral Town through the seasons.",
+    "notes": "The days are short. There is always time for another spring."
+  },
+  "harvest-more": {
+    "title": "Harvest Moon: More Friends of Mineral Town",
+    "genre": "Farming",
+    "description": "Start a new life in Mineral Town as a young farmer. Balance crops and livestock with festivals and friendships.",
+    "notes": "New events and romances make the town worth another visit."
+  },
+  "gundam-battle": {
+    "title": "Mobile Suit Gundam SEED: Battle Assault",
+    "genre": "Mech fighting",
+    "description": "Pick a mobile suit from Gundam SEED and duel across compact arenas with close and ranged attacks.",
+    "notes": "Strike and Aegis face off on a handheld screen."
+  },
+  "gundam-tomo": {
+    "title": "Mobile Suit Gundam SEED: Tomo to Kimi to Koko de.",
+    "genre": "Story adventure",
+    "description": "Step into the world of Gundam SEED through conversations, choices and encounters with its crew.",
+    "notes": "A quieter way to revisit the same story."
+  },
+  "gundam-g-generation": {
+    "title": "SD Gundam G Generation Advance",
+    "genre": "Mech tactics",
+    "description": "Command a squad of miniature mobile suits across tactical maps. Recruit pilots and develop new machines.",
+    "notes": "One team can span several eras of Gundam."
+  },
+  "super-robot-og": {
+    "title": "Super Robot Taisen: Original Generation",
+    "genre": "Mech tactics",
+    "description": "Choose a protagonist and guide a squad of original pilots through a conflict fought in giant machines.",
+    "notes": "The pilots and machines carry a story of their own."
+  },
+  "super-robot-og2": {
+    "title": "Super Robot Taisen: Original Generation 2",
+    "genre": "Mech tactics",
+    "description": "Return to the cockpit for a larger campaign with new pilots, rivals and combination attacks.",
+    "notes": "The upgrades and team attacks earned this one a place on the shelf."
+  },
+  "mario-advance": {
+    "title": "Super Mario Advance",
+    "genre": "Platformer",
+    "description": "Pick one of four heroes, pull vegetables from the ground and toss enemies aside on the way through Subcon.",
+    "notes": "Peach can float across gaps and find a different route."
+  },
+  "mario-world": {
+    "title": "Super Mario World: Super Mario Advance 2",
+    "genre": "Platformer",
+    "description": "Explore Dinosaur Land with Yoshi and search for hidden exits on the path to Bowser’s castle.",
+    "notes": "A second goal can open an unexpected road on the map."
+  },
+  "yoshi-island": {
+    "title": "Yoshi's Island: Super Mario Advance 3",
+    "genre": "Platformer",
+    "description": "Carry Baby Mario across a hand-drawn island. Throw eggs to solve puzzles and find hidden paths.",
+    "notes": "Red coins and flowers hide a tough challenge under soft colours."
+  },
+  "mario-advance4": {
+    "title": "Super Mario Advance 4: Super Mario Bros. 3",
+    "genre": "Platformer",
+    "description": "Cross eight worlds in search of stolen wands. Use the world map to plan a route and choose a power-up.",
+    "notes": "A tail or a new suit can completely change a level."
+  },
+  "mario-luigi": {
+    "title": "Mario & Luigi: Superstar Saga",
+    "genre": "RPG",
+    "description": "Travel through the Beanbean Kingdom with both brothers. Time your button presses to dodge and combine moves.",
+    "notes": "Each brother gets a button. Even the jokes rely on teamwork."
+  },
+  "mario-kart": {
+    "title": "Mario Kart: Super Circuit",
+    "genre": "Racing",
+    "description": "Drift around tight corners, pick up items and chase the cup on a set of pocket-sized tracks.",
+    "notes": "Classic Super Nintendo courses sit alongside the new ones."
+  },
+  "mario-donkey": {
+    "title": "Mario vs. Donkey Kong",
+    "genre": "Puzzle platformer",
+    "description": "Recover the stolen Mini-Marios. Watch the switches and moving platforms, then carry the key to the lock.",
+    "notes": "Read the room before you jump."
+  },
+  "wario-land4": {
+    "title": "Wario Land 4",
+    "genre": "Platformer",
+    "description": "Search a pyramid for treasure, then hit the switch and race back before time runs out.",
+    "notes": "One map, two tempos. Explore first, escape later."
+  },
+  "warioware-inc": {
+    "title": "WarioWare, Inc.: Mega Microgame$!",
+    "genre": "Microgames",
+    "description": "A few seconds, one instruction and a new microgame before you can blink. Keep up as the pace rises.",
+    "notes": "Catch, dodge, jump. The ideas get stranger every round."
+  },
+  "warioware-twisted": {
+    "title": "WarioWare: Twisted!",
+    "genre": "Motion microgames",
+    "description": "Turn the handheld to solve a rapid series of microgames designed around a motion sensor.",
+    "notes": "The original cartridge includes special hardware. A browser may not reproduce it."
+  },
+  "zelda-past": {
+    "title": "The Legend of Zelda: A Link to the Past & Four Swords",
+    "genre": "Action adventure",
+    "description": "Travel between two versions of Hyrule, explore dungeons and recover the Master Sword.",
+    "notes": "The original release pairs a solo adventure with the link-cable game Four Swords."
+  },
+  "zelda-minish": {
+    "title": "The Legend of Zelda: The Minish Cap",
+    "genre": "Action adventure",
+    "description": "Shrink to the size of the Minish and find paths through a familiar Hyrule hidden in plain sight.",
+    "notes": "At that scale, an ordinary room becomes a world."
+  },
+  "metroid-fusion": {
+    "title": "Metroid Fusion",
+    "genre": "Exploration",
+    "description": "Explore a research station overrun by the X parasite. Recover abilities while a familiar figure hunts you.",
+    "notes": "Few corridors feel safe when the SA-X is nearby."
+  },
+  "metroid-zero": {
+    "title": "Metroid: Zero Mission",
+    "genre": "Exploration",
+    "description": "Return to Zebes on Samus’s first mission. Recover lost gear and find routes through the underground maze.",
+    "notes": "A stretch of stealth makes every missing upgrade matter."
+  },
+  "castlevania-circle": {
+    "title": "Castlevania: Circle of the Moon",
+    "genre": "Exploration",
+    "description": "Take Nathan Graves into Dracula’s castle with a whip and a deck of magical cards.",
+    "notes": "Pair cards to change the way a single whip works."
+  },
+  "castlevania-harmony": {
+    "title": "Castlevania: Harmony of Dissonance",
+    "genre": "Exploration",
+    "description": "Enter a shifting castle as Juste Belmont. Combine spell books with subweapons and search for a missing friend.",
+    "notes": "The connections between two castles turn the map into a puzzle."
+  },
+  "castlevania-aria": {
+    "title": "Castlevania: Aria of Sorrow",
+    "genre": "Exploration",
+    "description": "Explore a castle inside an eclipse as Soma Cruz. Absorb enemies’ souls and borrow their powers.",
+    "notes": "A new soul can open a path as easily as it can change a fight."
+  },
+  "golden-sun": {
+    "title": "Golden Sun",
+    "genre": "RPG",
+    "description": "Set out from Vale to stop the elemental lighthouses from being lit. Use Psynergy both in and out of battle.",
+    "notes": "Rearrange Djinn to change classes and prepare summons."
+  },
+  "golden-sun-lost": {
+    "title": "Golden Sun: The Lost Age",
+    "genre": "RPG",
+    "description": "Take to the sea with Felix and his companions. Explore islands and uncover another side of the lighthouse quest.",
+    "notes": "The two cartridges tell different halves of one story."
+  },
+  "advance-wars": {
+    "title": "Advance Wars",
+    "genre": "Strategy",
+    "description": "Command land, air and sea units in turn-based battles. Capture cities to fund the next wave of reinforcements.",
+    "notes": "Behind the friendly sprites is a tight contest for resources."
+  },
+  "advance-wars2": {
+    "title": "Advance Wars 2: Black Hole Rising",
+    "genre": "Strategy",
+    "description": "Unite the armies against Black Hole. Read the terrain and time each commanding officer’s special power.",
+    "notes": "A Super CO Power can turn the whole battle in one move."
+  },
+  "final-fantasy-tactics": {
+    "title": "Final Fantasy Tactics Advance",
+    "genre": "Tactical RPG",
+    "description": "Build a clan in Ivalice and take on missions with a growing roster of jobs and abilities.",
+    "notes": "Changing laws can force even a familiar team to improvise."
+  },
+  "final-fantasy-dawn": {
+    "title": "Final Fantasy I & II: Dawn of Souls",
+    "genre": "RPG",
+    "description": "Two early journeys on one cartridge. Restore the crystals, then join a rebellion against an empire.",
+    "notes": "Compare the first game’s class choices with the second’s skill growth."
+  },
+  "final-fantasy4": {
+    "title": "Final Fantasy IV Advance",
+    "genre": "RPG",
+    "description": "Follow Cecil from the airships of Baron to a world beyond the sky. Make decisions as the battle clock advances.",
+    "notes": "The party’s shifting loyalties keep this journey moving."
+  },
+  "final-fantasy5": {
+    "title": "Final Fantasy V Advance",
+    "genre": "RPG",
+    "description": "Protect the crystals with a party of travellers. Change jobs and carry learned abilities into new roles.",
+    "notes": "Ordinary abilities can surprise you in the right combination."
+  },
+  "final-fantasy6": {
+    "title": "Final Fantasy VI Advance",
+    "genre": "RPG",
+    "description": "A rebel alliance fights an empire that has rediscovered magic. Follow a large cast through a changing world.",
+    "notes": "The opera house and the ruined world are inseparable from their music."
+  },
+  "kirby-nightmare": {
+    "title": "Kirby: Nightmare in Dream Land",
+    "genre": "Platformer",
+    "description": "Recover the pieces of the Star Rod. Float, inhale and copy abilities on a colourful trip through Dream Land.",
+    "notes": "Look for hidden switches in the quieter corners."
+  },
+  "kirby-mirror": {
+    "title": "Kirby & the Amazing Mirror",
+    "genre": "Exploration",
+    "description": "Explore a connected mirror world with four Kirbys. Find the mirror shards and open shortcuts between regions.",
+    "notes": "A quick phone call brings the others to your side."
+  },
+  "sonic-advance": {
+    "title": "Sonic Advance",
+    "genre": "Speed platformer",
+    "description": "Choose a runner and dash through loops, springs and hidden routes on the way to Dr. Eggman.",
+    "notes": "Amy’s hammer demands a different rhythm."
+  },
+  "sonic-advance2": {
+    "title": "Sonic Advance 2",
+    "genre": "Speed platformer",
+    "description": "Build up speed and race through long stages with Cream and Cheese joining the cast.",
+    "notes": "Reaching full speed makes each stage feel twice as long."
+  },
+  "sonic-advance3": {
+    "title": "Sonic Advance 3",
+    "genre": "Speed platformer",
+    "description": "Pair two characters to cross a world split into pieces. Use team moves to reach new paths.",
+    "notes": "A different partner changes the way you run."
+  },
+  "mega-man-zero": {
+    "title": "Mega Man Zero",
+    "genre": "Action",
+    "description": "Awaken as Zero and join the Resistance. Choose missions and switch between ranged and close combat.",
+    "notes": "The Z-Saber rewards getting dangerously close."
+  },
+  "mega-man-zero2": {
+    "title": "Mega Man Zero 2",
+    "genre": "Action",
+    "description": "Take on new missions with the Chain Rod and unlock forms that suit your style.",
+    "notes": "The Chain Rod can pull objects and swing across gaps."
+  },
+  "mega-man-zero3": {
+    "title": "Mega Man Zero 3",
+    "genre": "Action",
+    "description": "Face a new threat to the Resistance. Search for secret disks and experiment with the Recoil Rod.",
+    "notes": "A well-timed strike can launch Zero into a new route."
+  },
+  "mega-man-zero4": {
+    "title": "Mega Man Zero 4",
+    "genre": "Action",
+    "description": "Protect a convoy of humans and choose the weather before each mission.",
+    "notes": "The Zero Knuckle lets you borrow equipment from enemies."
+  },
+  "drill-dozer": {
+    "title": "Drill Dozer",
+    "genre": "Puzzle platformer",
+    "description": "Drive a drilling machine through walls and gears. Shift at the right moment to keep the drill turning.",
+    "notes": "The original cartridge put the rumble of the drill in your hands."
+  },
+  "astro-boy": {
+    "title": "Astro Boy: Omega Factor",
+    "genre": "Action",
+    "description": "Fly and fight through a world of Osamu Tezuka characters. Meet allies and unlock new abilities.",
+    "notes": "Each new portrait in the character list helps Astro grow."
+  },
+  "gunstar-super": {
+    "title": "Gunstar Super Heroes",
+    "genre": "Run and gun",
+    "description": "Choose Red or Blue and race through a series of fast-moving battles with a changing arsenal.",
+    "notes": "Chases, spinning stages and multi-part bosses keep changing the pace."
+  },
+  "boktai": {
+    "title": "Boktai: The Sun Is in Your Hand",
+    "genre": "Stealth",
+    "description": "Hunt the undead as Django, using sunlight to charge the Gun Del Sol and purify enemies.",
+    "notes": "The original cartridge has a solar sensor. Browser support may vary."
+  },
+  "riviera": {
+    "title": "Riviera: The Promised Land",
+    "genre": "RPG",
+    "description": "Explore Riviera through a sequence of choices. Spend limited points to examine objects and select items for battle.",
+    "notes": "Every detour costs something. Choose what to investigate."
+  },
+  "pokemon-diamond": {
+    "title": "Pokémon Diamond",
+    "genre": "RPG",
+    "description": "Travel across Sinnoh, collect badges and follow Team Galactic toward the legend of time.",
+    "notes": "A Nintendo DS adventure with Dialga on the cover."
+  },
+  "pokemon-pearl": {
+    "title": "Pokémon Pearl",
+    "genre": "RPG",
+    "description": "Explore Sinnoh’s lakes and mountains and uncover the legend of space.",
+    "notes": "Palkia and the pink box mark the other side of Sinnoh."
+  },
+  "pokemon-platinum": {
+    "title": "Pokémon Platinum",
+    "genre": "RPG",
+    "description": "Follow Giratina into the Distortion World and take on a new set of challenges in Sinnoh.",
+    "notes": "Shifting gravity turns a flat map into a spatial puzzle."
+  },
+  "pokemon-heartgold": {
+    "title": "Pokémon HeartGold",
+    "genre": "RPG",
+    "description": "Revisit Johto with a partner at your heels, follow the legend of Ho-Oh and head east to Kanto.",
+    "notes": "The first Pokémon in your party walks beside you."
+  },
+  "pokemon-soulsilver": {
+    "title": "Pokémon SoulSilver",
+    "genre": "RPG",
+    "description": "From New Bark Town to the Whirl Islands, seek out Lugia and keep collecting badges across two regions.",
+    "notes": "From the first town to Mt. Silver, a long goodbye to two regions."
+  },
+  "apotris": {
+    "title": "Apotris",
+    "genre": "Block puzzle",
+    "description": "Rotate, hold and clear falling blocks. Find your rhythm in Marathon, Sprint or Zen.",
+    "notes": "By akouzoukos · v4.1.0. Settings and scores are saved automatically.",
+    "controls": "Arrows / WASD Move · Z / X Rotate · ↑ Drop · Q / E Hold · Enter Pause",
+    "saveHint": "The game saves settings and scores automatically."
+  },
+  "blindjump": {
+    "title": "BlindJump",
+    "genre": "Action adventure",
+    "description": "Wake on a strange planet. Search changing ruins and forests for supplies, fight robots and use teleporters to move on.",
+    "notes": "By Evan Bowman · 2021.11.20.0. Maps change each run. Choose the game language from its own menu.",
+    "controls": "Arrows / WASD Move · X Fire · Z / Space Interact or roll · Enter Menu · Shift Bag · Q Map · E Quick select",
+    "saveHint": "Press Enter and choose Save and Quit to keep the start of the level. Continuing consumes the save. Save again before leaving."
+  }
+}

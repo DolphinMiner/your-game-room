@@ -1,0 +1,136 @@
+{
+  "id": "blindjump",
+  "title": "BlindJump",
+  "author": "Evan Bowman",
+  "version": "2021.11.20.0",
+  "releaseDate": "2021-11-20",
+  "platform": "GBA",
+  "releaseUrl": "https://github.com/evanbowman/blind-jump-portable/releases/tag/2021.11.20.0",
+  "authorPage": "https://evanbowman.itch.io/blindjump",
+  "sourceRepository": "https://github.com/evanbowman/blind-jump-portable",
+  "sourceCommit": "5d17b22a0e4ce7a8288265b026ad6182900ea2f6",
+  "downloads": [
+    {
+      "path": "blindjump.gba",
+      "url": "https://github.com/evanbowman/blind-jump-portable/releases/download/2021.11.20.0/BlindJump.gba",
+      "bytes": 16565008,
+      "sha256": "597d11e93567f14f97ba4bc44bf41691b5e0fbac8dd169e6b559bb9086a1739d"
+    },
+    {
+      "path": "blindjump-2021.11.20.0-source.tar.gz",
+      "url": "https://codeload.github.com/evanbowman/blind-jump-portable/tar.gz/5d17b22a0e4ce7a8288265b026ad6182900ea2f6",
+      "bytes": 73601969,
+      "sha256": "ff7b2294459f424993f8673744fd06ca7343fa979de1b50c9bef75235ac15461"
+    }
+  ],
+  "romOriginalName": "BlindJump.gba",
+  "romUnmodified": true,
+  "sourceArchiveUnmodified": true,
+  "sourceFileCount": 1268,
+  "sourceSubmodules": [],
+  "includedGbaLibraryFiles": [
+    "external/libgba/bios_math.s",
+    "external/libgba/interrupt.c",
+    "external/libgba/interrupt_dispatch.s",
+    "external/libgba/reset.s"
+  ],
+  "cover": {
+    "path": "upstream-cover.png",
+    "originalPath": "imgs_for_readme/s2.png",
+    "dimensions": [
+      720,
+      480
+    ],
+    "unmodified": true
+  },
+  "license": {
+    "gbaExecutable": "GPL as required by upstream README; version unspecified there",
+    "coreSource": "MIT",
+    "embeddedLibgba": "LGPL-2.0-or-later per original headers",
+    "media": "Separate artwork/character noncommercial restriction and mixed composer licenses; upstream README retained verbatim",
+    "useInRoom": "Unmodified full game in a free noncommercial local demo; no standalone media reuse or commercial-rights claim",
+    "statementFile": "UPSTREAM-LICENSE-STATEMENT.txt",
+    "combinedNotice": "LICENSE.txt",
+    "gplTextSource": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/GPL-2.0-or-later.txt",
+    "lgplTextSource": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/LGPL-2.0-or-later.txt"
+  },
+  "checks": {
+    "gbaHeaderChecksum": "passed",
+    "gbaFixedByte": "0x96",
+    "title": "BlindJump",
+    "gameCode": "V49E",
+    "sourceVersionMatchesRelease": true,
+    "coverMatchesSource": true,
+    "sourceArchiveReadable": true,
+    "freshCompilation": "not performed",
+    "byteIdenticalRebuild": "not performed",
+    "fullPlaythrough": "not performed"
+  },
+  "files": [
+    {
+      "path": "BUILD.md",
+      "bytes": 1942,
+      "sha256": "552bcade08485eea468838bf1ccd3ab25a3eb73e11cc7a7be555207d8d8d3388"
+    },
+    {
+      "path": "CREDITS.md",
+      "bytes": 1807,
+      "sha256": "3505e28e06e45d83a2477b67f4ae7bc8c778b2c8a0f675407e08a894d73a05ff"
+    },
+    {
+      "path": "GPL-2.0.txt",
+      "bytes": 17337,
+      "sha256": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3"
+    },
+    {
+      "path": "LGPL-2.0.txt",
+      "bytes": 24877,
+      "sha256": "86dc99d7e5060915ab1dfc1378b7dd351c62088bfa74067e8aa1868c6fdba7d8"
+    },
+    {
+      "path": "LICENSE-MIT.txt",
+      "bytes": 1068,
+      "sha256": "84f793f0fc83e9c53e3e5cd86d9842c3164cadb2eb23162599bbf490a3d386db"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 45677,
+      "sha256": "0b9b42d39f8edda41808a18a10c94357eb72f8235aface6e4c8b4c1ea6f69e7c"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 1981,
+      "sha256": "57ed077f2de5926a705c1b9b2936f75bf645d197b4f96a5c9746f766aa3d014a"
+    },
+    {
+      "path": "UPSTREAM-CREDITS.cpp",
+      "bytes": 10931,
+      "sha256": "42f00a062aee06cddf8e559de6efc4ab0dbf5234455b1bbb77e992202d1c30bb"
+    },
+    {
+      "path": "UPSTREAM-LICENSE-STATEMENT.txt",
+      "bytes": 997,
+      "sha256": "bccd9978d4faa4f761d5e40e7a6388552d30b648f0011d62659b7f4d19501184"
+    },
+    {
+      "path": "UPSTREAM-README.md",
+      "bytes": 26795,
+      "sha256": "d9b69f34eeca69492ef9345c8e6c310130ffb39c12d251f007985f1999c62c7a"
+    },
+    {
+      "path": "blindjump-2021.11.20.0-source.tar.gz",
+      "bytes": 73601969,
+      "sha256": "ff7b2294459f424993f8673744fd06ca7343fa979de1b50c9bef75235ac15461"
+    },
+    {
+      "path": "blindjump.gba",
+      "bytes": 16565008,
+      "sha256": "597d11e93567f14f97ba4bc44bf41691b5e0fbac8dd169e6b559bb9086a1739d"
+    },
+    {
+      "path": "upstream-cover.png",
+      "bytes": 12269,
+      "sha256": "ce2cd6c9d2e9ce89fc27d4f50637289bb489df3a9efc0e3454adc7a85be2518c"
+    }
+  ]
+}
